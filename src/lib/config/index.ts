@@ -16,6 +16,9 @@ export const SITE = {
 
 export const NAVIGATION_LINKS: Link[] = [
   { href: "/tqqq/", text: "TQQQ 知识库" },
+  { href: "/upro/", text: "UPRO 知识库" },
+  { href: "/soxl/", text: "SOXL 知识库" },
+  { href: "/options/", text: "期权知识库" },
   { href: "/tqqq/tools/", text: "工具" },
   { href: "/articles/", text: "文章" },
   { href: "/search/", text: "搜索" },

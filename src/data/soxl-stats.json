@@ -1,0 +1,300 @@
+{
+ "generatedAt": "2026-12-23T05:27:52.289Z",
+ "methodology": "Yahoo 月末收盘（日线聚合），拆股调整未含分红；末点2026-12为未完月取2026-12-22收盘。CAGR=(倍数)^(12/月数)-1；波动=月收益样本标准差×√12；最大回撤=月末序列峰谷（日线另列）。定投2010-03至2026-12每月末1000美元。卫星组合月度再平衡。趋势过滤：上月末SOXL收盘>10月均线则持有否则现金，月线近似。",
+ "commonStart": "2010-03",
+ "commonEnd": "2026-12",
+ "stats": {
+  "SOXX": {
+   "start": "2010-03",
+   "end": "2026-12",
+   "months": 201,
+   "multiple": 25.61,
+   "cagr": 21.36,
+   "vol": 27.57,
+   "maxDD": -41.23,
+   "peakMonth": "2021-12",
+   "troughMonth": "2022-09"
+  },
+  "USD": {
+   "start": "2010-03",
+   "end": "2026-12",
+   "months": 201,
+   "multiple": 117.95,
+   "cagr": 32.95,
+   "vol": 54.33,
+   "maxDD": -73.5,
+   "peakMonth": "2021-11",
+   "troughMonth": "2022-09"
+  },
+  "SOXL": {
+   "start": "2010-03",
+   "end": "2026-12",
+   "months": 201,
+   "multiple": 53.88,
+   "cagr": 26.87,
+   "vol": 89.05,
+   "maxDD": -86.97,
+   "peakMonth": "2021-12",
+   "troughMonth": "2022-09"
+  },
+  "TLT": {
+   "start": "2010-03",
+   "end": "2026-12",
+   "months": 201,
+   "multiple": 0.89,
+   "cagr": -0.68,
+   "vol": 13.56,
+   "maxDD": -54.51,
+   "peakMonth": "2020-07",
+   "troughMonth": "2026-09"
+  }
+ },
+ "years": {
+  "2018": {
+   "SOXX": -7.6,
+   "USD": -27.47,
+   "SOXL": -39.58,
+   "TLT": -4.22
+  },
+  "2020": {
+   "SOXX": 51.01,
+   "USD": 67.66,
+   "SOXL": 69.74,
+   "TLT": 16.42
+  },
+  "2022": {
+   "SOXX": -35.84,
+   "USD": -68.65,
+   "SOXL": -85.78,
+   "TLT": -32.82
+  },
+  "2023": {
+   "SOXX": 65.56,
+   "USD": 228.62,
+   "SOXL": 224.72,
+   "TLT": -0.68
+  },
+  "2024": {
+   "SOXX": 12.21,
+   "USD": 139.4,
+   "SOXL": -13.03,
+   "TLT": -11.68
+  },
+  "2025": {
+   "SOXX": 39.75,
+   "USD": 61.22,
+   "SOXL": 53.9,
+   "TLT": -0.19
+  }
+ },
+ "episodes": {
+  "soxl2022": {
+   "start": "2021-12",
+   "end": "2022-12",
+   "months": 12,
+   "multiple": 0.14,
+   "cagr": -85.78,
+   "vol": 119.74,
+   "maxDD": -86.97,
+   "peakMonth": "2021-12",
+   "troughMonth": "2022-09"
+  },
+  "soxx2022": {
+   "start": "2021-12",
+   "end": "2022-12",
+   "months": 12,
+   "multiple": 0.64,
+   "cagr": -35.84,
+   "vol": 42.35,
+   "maxDD": -41.23,
+   "peakMonth": "2021-12",
+   "troughMonth": "2022-09"
+  },
+  "soxl2018q4": {
+   "start": "2018-09",
+   "end": "2018-12",
+   "months": 3,
+   "multiple": 0.54,
+   "cagr": -91.57,
+   "vol": 73.16,
+   "maxDD": -46.11,
+   "peakMonth": "2018-09",
+   "troughMonth": "2018-12"
+  },
+  "soxl2020": {
+   "start": "2020-01",
+   "end": "2020-03",
+   "months": 2,
+   "multiple": 0.39,
+   "cagr": -99.65,
+   "vol": 92.92,
+   "maxDD": -61.11,
+   "peakMonth": "2020-01",
+   "troughMonth": "2020-03"
+  },
+  "soxx2020": {
+   "start": "2020-01",
+   "end": "2020-03",
+   "months": 2,
+   "multiple": 0.84,
+   "cagr": -63.78,
+   "vol": 16.73,
+   "maxDD": -15.57,
+   "peakMonth": "2020-01",
+   "troughMonth": "2020-03"
+  },
+  "soxl2022full": {
+   "start": "2021-11",
+   "end": "2022-10",
+   "months": 11,
+   "multiple": 0.14,
+   "cagr": -88.48,
+   "vol": 102.18,
+   "maxDD": -86.97,
+   "peakMonth": "2021-12",
+   "troughMonth": "2022-09"
+  }
+ },
+ "dailyDD": {
+  "SOXL": {
+   "maxDD": -90.51,
+   "peak": "2021-12-27",
+   "trough": "2022-10-14"
+  },
+  "SOXL2022": {
+   "maxDD": -90.51,
+   "peak": "2021-12-27",
+   "trough": "2022-10-14"
+  },
+  "SOXX": {
+   "maxDD": -46.24,
+   "peak": "2021-12-27",
+   "trough": "2022-10-14"
+  }
+ },
+ "compare": {
+  "SOXL": {
+   "start": "2010-03",
+   "end": "2026-12",
+   "months": 201,
+   "multiple": 53.88,
+   "cagr": 26.87,
+   "vol": 89.05,
+   "maxDD": -86.97,
+   "peakMonth": "2021-12",
+   "troughMonth": "2022-09"
+  },
+  "TQQQ": {
+   "start": "2010-03",
+   "end": "2026-12",
+   "months": 201,
+   "multiple": 176.28,
+   "cagr": 36.18,
+   "vol": 55.18,
+   "maxDD": -79.2,
+   "peakMonth": "2021-12",
+   "troughMonth": "2022-12"
+  },
+  "UPRO": {
+   "start": "2010-03",
+   "end": "2026-12",
+   "months": 201,
+   "multiple": 50.6,
+   "cagr": 26.4,
+   "vol": 44.44,
+   "maxDD": -62.76,
+   "peakMonth": "2021-12",
+   "troughMonth": "2022-09"
+  },
+  "corrSOXL_TQQQ": 0.828,
+  "corrSOXL_UPRO": 0.746
+ },
+ "dca": {
+  "SOXL": {
+   "invested": 202000,
+   "final": 3931821,
+   "multiple": 19.46,
+   "accountMaxDD": -86.91
+  },
+  "SOXX": {
+   "invested": 202000,
+   "final": 2049839,
+   "multiple": 10.15,
+   "accountMaxDD": -40.37
+  },
+  "USD": {
+   "invested": 202000,
+   "final": 8048836,
+   "multiple": 39.85,
+   "accountMaxDD": -73.28
+  }
+ },
+ "satellite": {
+  "90/10": {
+   "start": "2010-03",
+   "end": "2026-12",
+   "months": 201,
+   "multiple": 35.52,
+   "cagr": 23.76,
+   "vol": 33.62,
+   "maxDD": -48.01,
+   "peakMonth": "2021-12",
+   "troughMonth": "2022-09"
+  },
+  "80/20": {
+   "start": "2010-03",
+   "end": "2026-12",
+   "months": 201,
+   "multiple": 46.61,
+   "cagr": 25.78,
+   "vol": 39.72,
+   "maxDD": -54.25,
+   "peakMonth": "2021-12",
+   "troughMonth": "2022-09"
+  },
+  "pureSOXX": {
+   "start": "2010-03",
+   "end": "2026-12",
+   "months": 201,
+   "multiple": 25.61,
+   "cagr": 21.36,
+   "vol": 27.57,
+   "maxDD": -41.23,
+   "peakMonth": "2021-12",
+   "troughMonth": "2022-09"
+  }
+ },
+ "trend": {
+  "filter": {
+   "start": "2010-03",
+   "end": "2026-12",
+   "months": 201,
+   "multiple": 46.62,
+   "cagr": 25.78,
+   "vol": 73.6,
+   "maxDD": -81.1,
+   "peakMonth": "2018-01",
+   "troughMonth": "2020-03",
+   "switches": 25
+  },
+  "buyHold": {
+   "start": "2010-03",
+   "end": "2026-12",
+   "months": 201,
+   "multiple": 53.88,
+   "cagr": 26.87,
+   "vol": 89.05,
+   "maxDD": -86.97,
+   "peakMonth": "2021-12",
+   "troughMonth": "2022-09"
+  }
+ },
+ "vols": {
+  "SOXX": 27.57,
+  "QQQ": 17.65,
+  "SPY": 14.39,
+  "SOXL": 89.05,
+  "TQQQ": 55.18,
+  "UPRO": 44.44
+ }
+}

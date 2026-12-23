@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
 import priceData from "@/data/prices.json";
+import uproPriceData from "@/data/prices-upro.json";
+import soxlPriceData from "@/data/prices-soxl.json";
+import {
+  KNOWLEDGE_BASES,
+  type LeveragedKbId,
+} from "@/lib/config/knowledgeBases";
 
 type Quote = {
   symbol: string;
@@ -8,7 +14,18 @@ type Quote = {
   marketTime: string | null;
 };
 
-const lastRow = (priceData as { rows: Record<string, number | string>[] }).rows.at(-1);
+type PriceFile = {
+  source: string;
+  rows: Record<string, number | string>[];
+};
+
+// 数据文件约定：prices.json 字段 QQQ/QLD/TQQQ/TLT，
+// prices-upro.json 字段 SPY/SSO/UPRO/TMF，prices-soxl.json 字段 SOXX/USD/SOXL/TLT，其余结构相同。
+const PRICE_FILES: Record<LeveragedKbId, PriceFile> = {
+  tqqq: priceData as PriceFile,
+  upro: uproPriceData as PriceFile,
+  soxl: soxlPriceData as PriceFile,
+};
 
 function fmtTime(iso: string | null) {
   if (!iso) return "—";
@@ -27,14 +44,23 @@ function fmtTime(iso: string | null) {
   );
 }
 
-export default function PriceCard() {
+export default function PriceCard({
+  project = "tqqq",
+}: {
+  project?: LeveragedKbId;
+}) {
+  const kb = KNOWLEDGE_BASES[project];
+  const symbols = kb.priceSymbols;
+  const priceFile = PRICE_FILES[project];
+  const lastRow = priceFile.rows.at(-1);
+  const isPlaceholder = priceFile.source.includes("PLACEHOLDER");
   const [quotes, setQuotes] = useState<Quote[] | null>(null);
   const [meta, setMeta] = useState<{ source: string; fetchedAt: string } | null>(null);
   const [failed, setFailed] = useState(false);
 
   const load = async () => {
     try {
-      const res = await fetch("/api/quote?symbols=TQQQ,QQQ,QLD");
+      const res = await fetch(`/api/quote?symbols=${symbols.join(",")}`);
       if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
       setQuotes(data.quotes);
@@ -94,8 +120,13 @@ export default function PriceCard() {
           {failed ? (
             <>
               价格接口暂不可用（本地开发或数据源故障时会出现此提示）。静态数据中最近月末收盘（
-              {String(lastRow?.month)}）：TQQQ ${Number(lastRow?.TQQQ).toFixed(2)}、QLD $
-              {Number(lastRow?.QLD).toFixed(2)}、QQQ ${Number(lastRow?.QQQ).toFixed(2)}
+              {String(lastRow?.month)}）：
+              {kb.snapshotSymbols
+                .map((sym) => `${sym} $${Number(lastRow?.[sym]).toFixed(2)}`)
+                .join("、")}
+              {isPlaceholder
+                ? "（占位测试数据，非真实行情，待真实数据文件替换）"
+                : ""}
               。部署到 Cloudflare 后由 <code>/api/quote</code> 提供快照。
             </>
           ) : (

@@ -1,0 +1,110 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "@/layouts/base.astro";
+import PriceCard from "@/components/tools/PriceCard.tsx";
+import ToolsPanel from "@/components/tools/ToolsPanel.tsx";
+import PayoffCalculator from "@/components/tools/PayoffCalculator.tsx";
+import VixCard from "@/components/tools/VixCard.tsx";
+import {
+  KNOWLEDGE_BASES,
+  type KnowledgeBaseId,
+  type LeveragedKbId,
+} from "@/lib/config/knowledgeBases";
+import { docSlug, getKnowledgeBaseDocs, groupDocsBySection } from "@/lib/knowledge-base/docs";
+
+interface Props {
+  project: KnowledgeBaseId;
+}
+
+const { project } = Astro.props;
+const kb = KNOWLEDGE_BASES[project];
+const siblings = kb.siblings.map((id) => KNOWLEDGE_BASES[id]);
+const entry = await getEntry("projects", project);
+const docs = await getKnowledgeBaseDocs(project);
+const sections = groupDocsBySection(docs);
+---
+
+<BaseLayout title={kb.name} description={entry?.data.description}>
+  <div class="mx-auto max-w-6xl space-y-10 px-4 py-10">
+    <section class="space-y-3">
+      <h1 class="text-[32px] font-bold tracking-tight">{kb.name}</h1>
+      <p class="max-w-3xl text-[16px] leading-[1.8] text-base-content/85">
+        {entry?.data.description}共 {docs.length} 篇，由浅入深排列，可按目录顺序读，也可从<a
+          href="/search/"
+          class="text-primary decoration-primary/40 underline-offset-3 hover:underline">搜索</a
+        >直接查。其他专题：{
+          siblings.map((s, i) => (
+            <>
+              {i > 0 && "、"}
+              <a
+                href={`/${s.id}/`}
+                class="text-primary decoration-primary/40 underline-offset-3 hover:underline"
+              >
+                {s.name}
+              </a>
+              {s.id === "options"
+                ? "（希腊字母 / 波动率 / 策略）"
+                : `（${s.ticker} / ${s.midTicker} / ${s.underlyingTicker}）`}
+            </>
+          ))
+        }。
+      </p>
+      <div role="alert" class="risk-note max-w-3xl">
+        <slot />
+      </div>
+    </section>
+
+    <section class="space-y-4" aria-label="当前价格与工具">
+      {
+        project === "options" ? (
+          <>
+            <PayoffCalculator client:load />
+            <VixCard client:load />
+          </>
+        ) : (
+          <>
+            <PriceCard client:load project={project as LeveragedKbId} />
+            <ToolsPanel client:visible project={project as LeveragedKbId} />
+          </>
+        )
+      }
+    </section>
+
+    <section>
+      <h2 class="mb-4 text-[22px] font-bold">目录</h2>
+      <div class="grid gap-6 md:grid-cols-2">
+        {
+          sections.map((section, i) => (
+            <div class="card-quiet p-5">
+              <h3 class="mb-3 text-[16px] font-bold">
+                {i + 1}. {section.name}
+              </h3>
+              <ol class="space-y-2.5">
+                {section.items.map((doc) => (
+                  <li>
+                    <a
+                      href={`/${project}/${docSlug(doc.id)}/`}
+                      class="text-[15px] font-medium transition-colors hover:text-primary"
+                    >
+                      {doc.data.title}
+                    </a>
+                    <span class="badge badge-ghost badge-sm ml-2">
+                      {doc.data.level}
+                    </span>
+                    <p class="mt-0.5 text-[13.5px] leading-relaxed text-base-content/70">
+                      {doc.data.description}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-4 text-sm">
+        <a href={`/${project}/references/`} class="text-primary hover:underline">参考文献总表</a>
+        <span class="text-base-content/70"> · 每篇文章末尾亦列有对应文献与链接。</span>
+      </p>
+    </section>
+  </div>
+</BaseLayout>

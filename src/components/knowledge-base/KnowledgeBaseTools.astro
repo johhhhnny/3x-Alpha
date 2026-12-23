@@ -1,0 +1,57 @@
+---
+import BaseLayout from "@/layouts/base.astro";
+import PriceCard from "@/components/tools/PriceCard.tsx";
+import ToolsPanel from "@/components/tools/ToolsPanel.tsx";
+import PayoffCalculator from "@/components/tools/PayoffCalculator.tsx";
+import VixCard from "@/components/tools/VixCard.tsx";
+import {
+  KNOWLEDGE_BASES,
+  type KnowledgeBaseId,
+  type LeveragedKbId,
+} from "@/lib/config/knowledgeBases";
+
+interface Props {
+  project: KnowledgeBaseId;
+}
+
+const { project } = Astro.props;
+const kb = KNOWLEDGE_BASES[project];
+---
+
+<BaseLayout
+  title={
+    project === "options"
+      ? "期权工具：到期损益图与 VIX"
+      : `${kb.ticker} 工具：历史走势、回测、模拟器与压力测试`
+  }
+  description={kb.toolsDescription}
+>
+  <div class="mx-auto max-w-6xl space-y-6 px-4 py-10">
+    <section class="space-y-3">
+      <h1 class="text-[32px] font-bold tracking-tight">工具</h1>
+      <div role="alert" class="risk-note max-w-3xl">
+        <slot />
+      </div>
+    </section>
+    {
+      project === "options" ? (
+        <>
+          <PayoffCalculator client:load />
+          <VixCard client:load />
+          <p class="text-sm text-base-content/70">
+            损益图为纯前端到期损益计算，不含时间价值、隐含波动率变化、交易成本与税费；VIX
+            为行情快照，可能延迟。
+          </p>
+        </>
+      ) : (
+        <>
+          <PriceCard client:load project={project as LeveragedKbId} />
+          <ToolsPanel client:load project={project as LeveragedKbId} />
+          <p class="text-sm text-base-content/70">
+            数据来源与更新方式见仓库 README；历史月线为拆股调整收盘价，未含股息。
+          </p>
+        </>
+      )
+    }
+  </div>
+</BaseLayout>

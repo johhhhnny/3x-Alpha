@@ -1,87 +1,11 @@
 ---
-import { getCollection, getEntry } from "astro:content";
-import BaseLayout from "@/layouts/base.astro";
-import PriceCard from "@/components/tools/PriceCard.tsx";
-import ToolsPanel from "@/components/tools/ToolsPanel.tsx";
-
-const project = await getEntry("projects", "tqqq");
-const docs = (await getCollection("docs", (d) => d.data.project === "tqqq")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const sections: { name: string; items: typeof docs }[] = [];
-for (const doc of docs) {
-  let group = sections.find((s) => s.name === doc.data.section);
-  if (!group) {
-    group = { name: doc.data.section, items: [] };
-    sections.push(group);
-  }
-  group.items.push(doc);
-}
-const slugOf = (id: string) => id.replace(/^tqqq\//, "");
+import KnowledgeBaseOverview from "@/components/knowledge-base/KnowledgeBaseOverview.astro";
 ---
 
-<BaseLayout
-  title="TQQQ 知识库"
-  description={project?.data.description}
->
-  <div class="mx-auto max-w-6xl space-y-10 px-4 py-10">
-    <section class="space-y-3">
-      <h1 class="text-[32px] font-bold tracking-tight">TQQQ 知识库</h1>
-      <p class="max-w-3xl text-[16px] leading-[1.8] text-base-content/85">
-        {project?.data.description}共 {docs.length} 篇，由浅入深排列，可按目录顺序读，也可从<a
-          href="/search/"
-          class="text-primary decoration-primary/40 underline-offset-3 hover:underline">搜索</a
-        >直接查。
-      </p>
-      <div role="alert" class="risk-note max-w-3xl">
-        <span>
+<KnowledgeBaseOverview project="tqqq">
+  <span>
           <strong>先看风险：</strong>TQQQ 追求的是纳斯达克100指数<strong>单日</strong>表现的
           3 倍，不是长期 3 倍。波动衰减、费用与融资成本会让长期结果显著偏离；2010
           年以来月线最大回撤约 -79%。下面的历史倍数来自以牛市为主的样本，不预示未来。
         </span>
-      </div>
-    </section>
-
-    <section class="space-y-4" aria-label="当前价格与工具">
-      <PriceCard client:load />
-      <ToolsPanel client:visible />
-    </section>
-
-    <section>
-      <h2 class="mb-4 text-[22px] font-bold">目录</h2>
-      <div class="grid gap-6 md:grid-cols-2">
-        {
-          sections.map((section, i) => (
-            <div class="card-quiet p-5">
-              <h3 class="mb-3 text-[16px] font-bold">
-                {i + 1}. {section.name}
-              </h3>
-              <ol class="space-y-2.5">
-                {section.items.map((doc) => (
-                  <li>
-                    <a
-                      href={`/tqqq/${slugOf(doc.id)}/`}
-                      class="text-[15px] font-medium transition-colors hover:text-primary"
-                    >
-                      {doc.data.title}
-                    </a>
-                    <span class="badge badge-ghost badge-sm ml-2">
-                      {doc.data.level}
-                    </span>
-                    <p class="mt-0.5 text-[13.5px] leading-relaxed text-base-content/70">
-                      {doc.data.description}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ))
-        }
-      </div>
-      <p class="mt-4 text-sm">
-        <a href="/tqqq/references/" class="text-primary hover:underline">参考文献总表</a>
-        <span class="text-base-content/70"> · 每篇文章末尾亦列有对应文献与链接。</span>
-      </p>
-    </section>
-  </div>
-</BaseLayout>
+</KnowledgeBaseOverview>

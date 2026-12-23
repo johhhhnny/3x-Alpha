@@ -1,0 +1,59 @@
+---
+import BaseLayout from "@/layouts/base.astro";
+import {
+  KNOWLEDGE_BASES,
+  type KnowledgeBaseId,
+} from "@/lib/config/knowledgeBases";
+import { getKnowledgeBaseDocs } from "@/lib/knowledge-base/docs";
+
+interface Props {
+  project: KnowledgeBaseId;
+}
+
+const { project } = Astro.props;
+const kb = KNOWLEDGE_BASES[project];
+const docs = await getKnowledgeBaseDocs(project);
+const byUrl = new Map<string, { title: string; url: string; citedIn: string[] }>();
+for (const doc of docs) {
+  for (const ref of doc.data.references) {
+    const entry = byUrl.get(ref.url) ?? { ...ref, citedIn: [] };
+    entry.citedIn.push(doc.data.title);
+    byUrl.set(ref.url, entry);
+  }
+}
+const references = [...byUrl.values()].sort((a, b) =>
+  a.title.localeCompare(b.title, "zh-CN"),
+);
+---
+
+<BaseLayout
+  title={`${kb.name}参考文献总表`}
+  description={kb.referencesDescription}
+>
+  <div class="mx-auto max-w-[860px] px-4 py-10">
+    <h1 class="text-[32px] font-bold tracking-tight">参考文献总表</h1>
+    <p class="mt-3 max-w-[760px] text-[15.5px] leading-[1.8] text-base-content/80">
+      共 {references.length} 项，为 {docs.length} 篇文章引用文献的去重汇总。每篇文章末尾列有该篇对应的编号文献；正文中的
+      [n] 标记与之对应。链接指向原文，内容以发布机构最新版本为准。
+    </p>
+    <ol class="mt-6 list-decimal space-y-3.5 pl-6 text-[15px] leading-relaxed">
+      {
+        references.map((ref) => (
+          <li>
+            <a
+              href={ref.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-primary decoration-primary/40 underline-offset-3 hover:underline"
+            >
+              {ref.title}
+            </a>
+            <p class="mt-0.5 text-[13px] text-base-content/70">
+              引用自：{ref.citedIn.join("、")}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</BaseLayout>

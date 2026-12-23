@@ -2,13 +2,13 @@ import type { APIRoute } from "astro";
 
 export const prerender = false;
 
-// 价格接口：GET /api/quote?symbols=TQQQ,QQQ,QLD
+// 价格接口：GET /api/quote?symbols=TQQQ,QQQ,QLD（UPRO：UPRO,SPY,SSO；SOXL：SOXL,SOXX,USD；期权：VIX）
 // - 服务端内存缓存 5 分钟（按 symbols 组合缓存，另有 Cache-Control 供边缘缓存），同 IP 每分钟最多 30 次
 // - 数据源：优先 Finnhub（需 Workers Secret: QUOTE_API_KEY），否则 Yahoo Finance chart 接口
 // - 失败时返回 502，前端降级显示静态快照
 // 密钥注入：npx wrangler secret put QUOTE_API_KEY（不要写进仓库）
 
-const ALLOWED = new Set(["TQQQ", "QQQ", "QLD"]);
+const ALLOWED = new Set(["TQQQ", "QQQ", "QLD", "UPRO", "SPY", "SSO", "SOXL", "SOXX", "USD", "VIX"]);
 const CACHE_SECONDS = 300;
 const hits = new Map<string, { count: number; reset: number }>();
 const memoryCache = new Map<string, { at: number; body: string }>();
@@ -43,7 +43,7 @@ async function fromYahoo(symbols: string[]): Promise<Quote[]> {
   return Promise.all(
     symbols.map(async (symbol) => {
       const res = await fetch(
-        `https://query1.finance.yahoo.com/v8/finance/chart/${symbol}?range=1d&interval=1m`,
+        `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol === "VIX" ? "^VIX" : symbol)}?range=1d&interval=1m`,
         { headers: { "user-agent": "Mozilla/5.0", accept: "application/json" }, signal: AbortSignal.timeout(5000) },
       );
       if (!res.ok) throw new Error(`yahoo ${symbol}: ${res.status}`);
@@ -111,7 +111,13 @@ export const GET: APIRoute = async ({ url, request, locals }) => {
       ?.runtime?.env;
     const key = env?.QUOTE_API_KEY;
     const quotes = key
-      ? await fromFinnhub(uniqueSymbols, key)
+      ? await Promise.all(
+          uniqueSymbols.map(async (symbol) =>
+            symbol === "VIX"
+              ? (await fromYahoo([symbol]))[0]
+              : (await fromFinnhub([symbol], key))[0],
+          ),
+        )
       : await fromYahoo(uniqueSymbols);
     const body = JSON.stringify({
       source: key ? "Finnhub" : "Yahoo Finance",

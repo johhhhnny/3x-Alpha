@@ -1,0 +1,556 @@
+{
+ "generatedAt": "2026-12-23T05:18:05.714Z",
+ "methodology": {
+  "priceBasis": "Yahoo Finance 日线收盘聚合月末收盘，拆股调整、未含分红/分配（price return，非 total return）；末点 2026-12 为未完月，取 2026-12-22 收盘。",
+  "cagr": "(终值倍数)^(12/月数)-1，月数为起止月份差。",
+  "volatility": "月简单收益率样本标准差×√12。",
+  "correlation": "月简单收益率 Pearson 相关。",
+  "maxDrawdown": "月末收盘序列峰谷回撤；低估日内/日线真实回撤（如 2020-03）。",
+  "dca": "2010-03 至 2026-12 每月末以当月收盘价买入 1000 美元（含首末月，共 202 次）；accountBalanceMaxDrawdown 为账户市值序列回撤（持续投入会掩盖亏损幅度），underlyingPriceMaxDrawdown 为标的价格本身同期回撤。",
+  "hfea": "55% UPRO + 45% TMF，2009-06 月末建仓，每季末（3/6/9/12 月月末）再平衡回 55/45，月内权重漂移；无交易成本/税费；价格口径未含 TMF/UPRO 分配，低估组合总回报。",
+  "caveats": [
+   "样本偏差：UPRO 2009-06 成立于金融危机股市见底（2009-03）之后，完整样本错过 2007-2009 熊市主体，且以长牛+低利率/降息周期为主；历史年化不可外推。",
+   "未含分红：SPY 股息率长期约 1.5%-2%/年，价格口径系统性低估 SPY（及 SSO/UPRO/TMF 分配）总回报，跨标的比较对 SPY 最不利、TMF 次之。",
+   "月线口径：最大回撤与波动均低于日线口径；2020 年 3 月等盘中极值未被月末点捕捉。",
+   "2026-12 为未完月（截至 12-22），2026 年年度数字为 YTD。",
+   "杠杆 ETF 费率与融资成本已内含于价格；回测未计税费、滑点与再平衡成本。"
+  ],
+  "annualReturnsNote": "年度收益为上年12月末至当年12月末；2026为YTD（至12-22）；TQQQ 2010年无上年12月数据（2010-02成立），记为null。"
+ },
+ "commonStart_2009_06_to_2026_12": {
+  "SPY": {
+   "startMonth": "2009-06",
+   "endMonth": "2026-12",
+   "months": 210,
+   "years": 17.5,
+   "startPrice": 91.95,
+   "endPrice": 728.7,
+   "multiple": 7.925,
+   "totalReturnPct": 692.5,
+   "cagrPct": 12.56,
+   "annVolPct": 14.35,
+   "maxDrawdownPct": -24.8,
+   "ddPeakMonth": "2021-12",
+   "ddTroughMonth": "2022-09"
+  },
+  "SSO": {
+   "startMonth": "2009-06",
+   "endMonth": "2026-12",
+   "months": 210,
+   "years": 17.5,
+   "startPrice": 1.6337,
+   "endPrice": 62.11,
+   "multiple": 38.018,
+   "totalReturnPct": 3701.8,
+   "cagrPct": 23.11,
+   "annVolPct": 29.12,
+   "maxDrawdownPct": -45.73,
+   "ddPeakMonth": "2021-12",
+   "ddTroughMonth": "2022-09"
+  },
+  "UPRO": {
+   "startMonth": "2009-06",
+   "endMonth": "2026-12",
+   "months": 210,
+   "years": 17.5,
+   "startPrice": 1.2039,
+   "endPrice": 121.76,
+   "multiple": 101.138,
+   "totalReturnPct": 10013.8,
+   "cagrPct": 30.19,
+   "annVolPct": 44.34,
+   "maxDrawdownPct": -62.76,
+   "ddPeakMonth": "2021-12",
+   "ddTroughMonth": "2022-09"
+  },
+  "TMF": {
+   "startMonth": "2009-06",
+   "endMonth": "2026-12",
+   "months": 210,
+   "years": 17.5,
+   "startPrice": 103.8,
+   "endPrice": 28.21,
+   "multiple": 0.2718,
+   "totalReturnPct": -72.82,
+   "cagrPct": -7.17,
+   "annVolPct": 40.78,
+   "maxDrawdownPct": -94.42,
+   "ddPeakMonth": "2020-07",
+   "ddTroughMonth": "2026-09"
+  }
+ },
+ "uproVsTqqq_2010_03_to_2026_12": {
+  "UPRO": {
+   "startMonth": "2010-03",
+   "endMonth": "2026-12",
+   "months": 201,
+   "years": 16.75,
+   "startPrice": 2.4064,
+   "endPrice": 121.76,
+   "multiple": 50.5984,
+   "totalReturnPct": 4959.84,
+   "cagrPct": 26.4,
+   "annVolPct": 44.44,
+   "maxDrawdownPct": -62.76,
+   "ddPeakMonth": "2021-12",
+   "ddTroughMonth": "2022-09"
+  },
+  "TQQQ": {
+   "startMonth": "2010-03",
+   "endMonth": "2026-12",
+   "months": 201,
+   "years": 16.75,
+   "startPrice": 0.2897,
+   "endPrice": 51.0695,
+   "multiple": 176.2841,
+   "totalReturnPct": 17528.41,
+   "cagrPct": 36.18,
+   "annVolPct": 55.18,
+   "maxDrawdownPct": -79.2,
+   "ddPeakMonth": "2021-12",
+   "ddTroughMonth": "2022-12"
+  },
+  "SPY": {
+   "startMonth": "2010-03",
+   "endMonth": "2026-12",
+   "months": 201,
+   "years": 16.75,
+   "startPrice": 117,
+   "endPrice": 728.7,
+   "multiple": 6.2282,
+   "totalReturnPct": 522.82,
+   "cagrPct": 11.54,
+   "annVolPct": 14.39,
+   "maxDrawdownPct": -24.8,
+   "ddPeakMonth": "2021-12",
+   "ddTroughMonth": "2022-09"
+  },
+  "correlationMonthlyReturns_UPRO_TQQQ": 0.9145,
+  "correlationMonthlyReturns_UPRO_SPY": 0.9951,
+  "correlationMonthlyReturns_TQQQ_SPY": 0.9145
+ },
+ "calendarYears": {
+  "2020": {
+   "UPRO": {
+    "year": 2020,
+    "annualReturnPct": 9.78,
+    "startPrice": 35.005,
+    "endPrice": 38.43,
+    "intraYearMaxDrawdownPct": -60.53,
+    "ddPeakMonth": "2019-12",
+    "ddTroughMonth": "2020-03",
+    "worstMonthPct": -48.25,
+    "bestMonthPct": 37.17
+   },
+   "SPY": {
+    "year": 2020,
+    "annualReturnPct": 16.16,
+    "startPrice": 321.86,
+    "endPrice": 373.88,
+    "intraYearMaxDrawdownPct": -19.92,
+    "ddPeakMonth": "2019-12",
+    "ddTroughMonth": "2020-03",
+    "worstMonthPct": -13,
+    "bestMonthPct": 12.7
+   },
+   "SSO": {
+    "year": 2020,
+    "annualReturnPct": 21.12,
+    "startPrice": 18.855,
+    "endPrice": 22.8375,
+    "intraYearMaxDrawdownPct": -41.06,
+    "ddPeakMonth": "2019-12",
+    "ddTroughMonth": "2020-03",
+    "worstMonthPct": -29.97,
+    "bestMonthPct": 25.18
+   },
+   "TMF": {
+    "year": 2020,
+    "annualReturnPct": 35.99,
+    "startPrice": 258.4,
+    "endPrice": 351.4,
+    "intraYearMaxDrawdownPct": -23.61,
+    "ddPeakMonth": "2020-07",
+    "ddTroughMonth": "2020-12",
+    "worstMonthPct": -14.89,
+    "bestMonthPct": 23.8
+   },
+   "TQQQ": {
+    "year": 2020,
+    "annualReturnPct": 110.05,
+    "startPrice": 10.8188,
+    "endPrice": 22.725,
+    "intraYearMaxDrawdownPct": -49.12,
+    "ddPeakMonth": "2020-01",
+    "ddTroughMonth": "2020-03",
+    "worstMonthPct": -38.13,
+    "bestMonthPct": 46.45
+   }
+  },
+  "2022": {
+   "UPRO": {
+    "year": 2022,
+    "annualReturnPct": -57.04,
+    "startPrice": 76.28,
+    "endPrice": 32.77,
+    "intraYearMaxDrawdownPct": -62.76,
+    "ddPeakMonth": "2021-12",
+    "ddTroughMonth": "2022-09",
+    "worstMonthPct": -26.91,
+    "bestMonthPct": 28.62
+   },
+   "SPY": {
+    "year": 2022,
+    "annualReturnPct": -19.48,
+    "startPrice": 474.96,
+    "endPrice": 382.43,
+    "intraYearMaxDrawdownPct": -24.8,
+    "ddPeakMonth": "2021-12",
+    "ddTroughMonth": "2022-09",
+    "worstMonthPct": -9.62,
+    "bestMonthPct": 9.21
+   },
+   "SSO": {
+    "year": 2022,
+    "annualReturnPct": -39.26,
+    "startPrice": 36.5925,
+    "endPrice": 22.225,
+    "intraYearMaxDrawdownPct": -45.73,
+    "ddPeakMonth": "2021-12",
+    "ddTroughMonth": "2022-09",
+    "worstMonthPct": -18.37,
+    "bestMonthPct": 18.69
+   },
+   "TMF": {
+    "year": 2022,
+    "annualReturnPct": -72.92,
+    "startPrice": 281.4,
+    "endPrice": 76.2,
+    "intraYearMaxDrawdownPct": -75.27,
+    "ddPeakMonth": "2021-12",
+    "ddTroughMonth": "2022-10",
+    "worstMonthPct": -26.62,
+    "bestMonthPct": 21.41
+   },
+   "TQQQ": {
+    "year": 2022,
+    "annualReturnPct": -79.2,
+    "startPrice": 41.5825,
+    "endPrice": 8.65,
+    "intraYearMaxDrawdownPct": -79.2,
+    "ddPeakMonth": "2021-12",
+    "ddTroughMonth": "2022-12",
+    "worstMonthPct": -37.21,
+    "bestMonthPct": 39
+   }
+  }
+ },
+ "annualReturnsPct_2010_2026": [
+  {
+   "year": 2010,
+   "SPY": 12.84,
+   "SSO": 25.65,
+   "UPRO": 36,
+   "TMF": 10.42,
+   "TQQQ": null
+  },
+  {
+   "year": 2011,
+   "SPY": -0.2,
+   "SSO": -3.45,
+   "UPRO": -11.94,
+   "TMF": 107.61,
+   "TQQQ": -8.05
+  },
+  {
+   "year": 2012,
+   "SPY": 13.47,
+   "SSO": 30.09,
+   "UPRO": 46.72,
+   "TMF": 0.41,
+   "TQQQ": 52.3
+  },
+  {
+   "year": 2013,
+   "SPY": 29.69,
+   "SSO": 69.94,
+   "UPRO": 118.26,
+   "TMF": -39.28,
+   "TQQQ": 139.72
+  },
+  {
+   "year": 2014,
+   "SPY": 11.29,
+   "SSO": 25.11,
+   "UPRO": 37.69,
+   "TMF": 97.34,
+   "TQQQ": 57.04
+  },
+  {
+   "year": 2015,
+   "SPY": -0.81,
+   "SSO": -1.8,
+   "UPRO": -5.56,
+   "TMF": -13.73,
+   "TQQQ": 17.22
+  },
+  {
+   "year": 2016,
+   "SPY": 9.64,
+   "SSO": 20.86,
+   "UPRO": 30.6,
+   "TMF": -2.52,
+   "TQQQ": 11.38
+  },
+  {
+   "year": 2017,
+   "SPY": 19.38,
+   "SSO": 43.72,
+   "UPRO": 71.37,
+   "TMF": 22.22,
+   "TQQQ": 118.06
+  },
+  {
+   "year": 2018,
+   "SPY": -6.35,
+   "SSO": -15.18,
+   "UPRO": -25.55,
+   "TMF": -12.39,
+   "TQQQ": -19.9
+  },
+  {
+   "year": 2019,
+   "SPY": 28.79,
+   "SSO": 62.51,
+   "UPRO": 101.29,
+   "TMF": 33.4,
+   "TQQQ": 133.67
+  },
+  {
+   "year": 2020,
+   "SPY": 16.16,
+   "SSO": 21.12,
+   "UPRO": 9.78,
+   "TMF": 35.99,
+   "TQQQ": 110.05
+  },
+  {
+   "year": 2021,
+   "SPY": 27.04,
+   "SSO": 60.23,
+   "UPRO": 98.49,
+   "TMF": -19.92,
+   "TQQQ": 82.98
+  },
+  {
+   "year": 2022,
+   "SPY": -19.48,
+   "SSO": -39.26,
+   "UPRO": -57.04,
+   "TMF": -72.92,
+   "TQQQ": -79.2
+  },
+  {
+   "year": 2023,
+   "SPY": 24.29,
+   "SSO": 46.39,
+   "UPRO": 67.04,
+   "TMF": -15.25,
+   "TQQQ": 193.06
+  },
+  {
+   "year": 2024,
+   "SPY": 23.3,
+   "SSO": 42.17,
+   "UPRO": 61.93,
+   "TMF": -38.11,
+   "TQQQ": 56.07
+  },
+  {
+   "year": 2025,
+   "SPY": 16.35,
+   "SSO": 25.22,
+   "UPRO": 30.6,
+   "TMF": -6.63,
+   "TQQQ": 33.25
+  },
+  {
+   "year": 2026,
+   "SPY": 6.86,
+   "SSO": 7.23,
+   "UPRO": 5.18,
+   "TMF": -24.41,
+   "TQQQ": -3.13
+  }
+ ],
+ "dca1000Monthly_2010_03_to_2026_12": {
+  "UPRO": {
+   "contributions": 202,
+   "totalContributed": 202000,
+   "finalValue": 2624825,
+   "multipleOnContributed": 12.9942,
+   "gainPct": 1199.42,
+   "accountBalanceMaxDrawdownPct": -62.39,
+   "balDdPeakMonth": "2021-12",
+   "balDdTroughMonth": "2022-09",
+   "underlyingPriceMaxDrawdownPct": -62.76,
+   "priceDdPeakMonth": "2021-12",
+   "priceDdTroughMonth": "2022-09",
+   "shares": 21557.363,
+   "avgCostPerShare": 9.3703
+  },
+  "SPY": {
+   "contributions": 202,
+   "totalContributed": 202000,
+   "finalValue": 607720,
+   "multipleOnContributed": 3.0085,
+   "gainPct": 200.85,
+   "accountBalanceMaxDrawdownPct": -22.5,
+   "balDdPeakMonth": "2021-12",
+   "balDdTroughMonth": "2022-09",
+   "underlyingPriceMaxDrawdownPct": -24.8,
+   "priceDdPeakMonth": "2021-12",
+   "priceDdTroughMonth": "2022-09",
+   "shares": 833.9778,
+   "avgCostPerShare": 242.2127
+  },
+  "TQQQ": {
+   "contributions": 202,
+   "totalContributed": 202000,
+   "finalValue": 6785871,
+   "multipleOnContributed": 33.5934,
+   "gainPct": 3259.34,
+   "accountBalanceMaxDrawdownPct": -79.06,
+   "balDdPeakMonth": "2021-12",
+   "balDdTroughMonth": "2022-12",
+   "underlyingPriceMaxDrawdownPct": -79.2,
+   "priceDdPeakMonth": "2021-12",
+   "priceDdTroughMonth": "2022-12",
+   "shares": 132875.2196,
+   "avgCostPerShare": 1.5202
+  }
+ },
+ "hfea55_45_quarterly_2009_06_to_2026_12": {
+  "HFEA": {
+   "startMonth": "2009-06",
+   "endMonth": "2026-12",
+   "months": 210,
+   "years": 17.5,
+   "startPrice": 1,
+   "endPrice": 24.0755,
+   "multiple": 24.0755,
+   "totalReturnPct": 2307.55,
+   "cagrPct": 19.94,
+   "annVolPct": 28.88,
+   "maxDrawdownPct": -70.37,
+   "ddPeakMonth": "2021-12",
+   "ddTroughMonth": "2023-10"
+  },
+  "pureUPRO": {
+   "startMonth": "2009-06",
+   "endMonth": "2026-12",
+   "months": 210,
+   "years": 17.5,
+   "startPrice": 1.2039,
+   "endPrice": 121.76,
+   "multiple": 101.138,
+   "totalReturnPct": 10013.8,
+   "cagrPct": 30.19,
+   "annVolPct": 44.34,
+   "maxDrawdownPct": -62.76,
+   "ddPeakMonth": "2021-12",
+   "ddTroughMonth": "2022-09"
+  },
+  "year2022": {
+   "HFEA_returnPct": -64.43,
+   "HFEA_intraYearMaxDrawdownPct": -65.62,
+   "HFEA_ddPeakMonth": "2021-12",
+   "HFEA_ddTroughMonth": "2022-09",
+   "UPRO_returnPct": -57.04,
+   "TMF_returnPct": -72.92
+  },
+  "year2020": {
+   "HFEA_returnPct": 63.77,
+   "HFEA_intraYearMaxDrawdownPct": -15.81,
+   "HFEA_ddPeakMonth": "2020-08",
+   "HFEA_ddTroughMonth": "2020-10",
+   "UPRO_returnPct": 9.78,
+   "TMF_returnPct": 35.99
+  }
+ },
+ "volatility": {
+  "common2009_06": {
+   "SPY": 14.35,
+   "SSO": 29.12,
+   "UPRO": 44.34,
+   "ratioUPROtoSPY": 3.0899
+  },
+  "since2010_03": {
+   "SPY": 14.39,
+   "UPRO": 44.44,
+   "TQQQ": 55.18,
+   "ratioUPROtoSPY": 3.0883
+  }
+ },
+ "uproWorstMonths": [
+  {
+   "month": "2020-03",
+   "returnPct": -48.25
+  },
+  {
+   "month": "2022-09",
+   "returnPct": -26.91
+  },
+  {
+   "month": "2018-12",
+   "returnPct": -26.48
+  },
+  {
+   "month": "2022-04",
+   "returnPct": -25.41
+  },
+  {
+   "month": "2022-06",
+   "returnPct": -24.93
+  }
+ ],
+ "uproBestMonths": [
+  {
+   "month": "2020-04",
+   "returnPct": 37.17
+  },
+  {
+   "month": "2020-11",
+   "returnPct": 35.2
+  },
+  {
+   "month": "2026-04",
+   "returnPct": 33.2
+  },
+  {
+   "month": "2011-10",
+   "returnPct": 32.6
+  },
+  {
+   "month": "2022-07",
+   "returnPct": 28.62
+  }
+ ],
+ "facts": {
+  "name": "ProShares UltraPro S&P500",
+  "ticker": "UPRO",
+  "issuer": "ProShares（ProShare Advisors LLC，ProShares Trust）",
+  "index": "S&P 500 Index，每日 3 倍（费前）",
+  "inceptionDateOfficial": "2009-06-23",
+  "firstTradeDateYahoo": "2009-06-25",
+  "grossExpenseRatioPct": 0.88,
+  "netExpenseRatioPct": 0.88,
+  "feeWaiverThrough": "2027-09-30（contractual waiver；毛=净=0.88%，豁免当前未降低费率）",
+  "netAssetsUSD": 4880549016,
+  "netAssetsNote": "ProShares 产品页抓取时（2026-12-23）净资产约 48.8 亿美元；规模随价格/申赎波动，量级为数十亿美元",
+  "distributions": "Quarterly",
+  "exchange": "NYSE Arca",
+  "cusip": "74347X864",
+  "officialUrl": "https://www.proshares.com/our-etfs/leveraged-and-inverse/upro"
+ }
+}

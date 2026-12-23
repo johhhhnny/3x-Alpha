@@ -14,11 +14,11 @@ export async function GET(context) {
       categories: (a.data.category ?? []).map((c) => (typeof c === "string" ? c : c.id)),
     })),
     ...docs.map((d) => ({
-      title: `[TQQQ 知识库] ${d.data.title}`,
+      title: `[${d.data.project.toUpperCase()} 知识库] ${d.data.title}`,
       pubDate: d.data.publishedAt,
       description: d.data.description,
-      link: `/tqqq/${d.id.replace(/^tqqq\//, "")}/`,
-      categories: ["TQQQ 知识库"],
+      link: `/${d.data.project}/${d.id.replace(new RegExp(`^${d.data.project}/`), "")}/`,
+      categories: [`${d.data.project.toUpperCase()} 知识库`],
     })),
   ].sort((a, b) => b.pubDate - a.pubDate);
   return rss({

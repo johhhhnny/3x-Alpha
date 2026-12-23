@@ -1,15 +1,45 @@
 import { useMemo, useState } from "react";
 import priceData from "@/data/prices.json";
+import uproPriceData from "@/data/prices-upro.json";
+import soxlPriceData from "@/data/prices-soxl.json";
+import {
+  KNOWLEDGE_BASES,
+  type KnowledgeBaseConfig,
+  type LeveragedKbId,
+} from "@/lib/config/knowledgeBases";
 
-type Row = { month: string; QQQ: number; QLD: number; TQQQ: number; TLT: number };
-const rows = (priceData as { rows: Row[] }).rows;
-const fetchedAt = (priceData as { fetchedAt: string }).fetchedAt;
+// 数据文件约定：prices.json 字段 QQQ/QLD/TQQQ/TLT，
+// prices-upro.json 字段 SPY/SSO/UPRO/TMF，prices-soxl.json 字段 SOXX/USD/SOXL/TLT，其余结构相同。
+type Row = { month: string } & Record<string, number>;
+type PriceFile = {
+  source: string;
+  fetchedAt: string;
+  rows: ({ month: string } & Record<string, number | null>)[];
+};
+const PRICE_FILES: Record<LeveragedKbId, PriceFile> = {
+  tqqq: priceData as unknown as PriceFile,
+  upro: uproPriceData as unknown as PriceFile,
+  soxl: soxlPriceData as unknown as PriceFile,
+};
+
+interface ToolContext {
+  kb: KnowledgeBaseConfig;
+  rows: Row[];
+  fetchedAt: string;
+}
 
 const COLORS: Record<string, string> = {
   QQQ: "#64748b",
   QLD: "#0ea5e9",
   TQQQ: "#dc2626",
   TLT: "#16a34a",
+  SPY: "#64748b",
+  SSO: "#0ea5e9",
+  UPRO: "#dc2626",
+  TMF: "#16a34a",
+  SOXX: "#64748b",
+  USD: "#0ea5e9",
+  SOXL: "#dc2626",
 };
 
 function fmt(n: number, digits = 1) {
@@ -33,10 +63,14 @@ function LineChart({
   series,
   log = true,
   height = 320,
+  startLabel,
+  endLabel,
 }: {
   series: { name: string; color: string; values: number[] }[];
   log?: boolean;
   height?: number;
+  startLabel?: string;
+  endLabel?: string;
 }) {
   const W = 880;
   const H = height;
@@ -91,10 +125,10 @@ function LineChart({
           />
         ))}
         <text x={pad.l} y={H - 6} fontSize={11} fill="currentColor" opacity={0.7}>
-          {rows[0]?.month}
+          {startLabel}
         </text>
         <text x={W - pad.r} y={H - 6} textAnchor="end" fontSize={11} fill="currentColor" opacity={0.7}>
-          {rows.at(-1)?.month}
+          {endLabel}
         </text>
       </svg>
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-base-content/75">
@@ -118,9 +152,9 @@ function Disclosure({ children }: { children: React.ReactNode }) {
   );
 }
 
-function HistoryTool() {
+function HistoryTool({ kb, rows, fetchedAt }: ToolContext) {
   const [log, setLog] = useState(true);
-  const series = (["QQQ", "QLD", "TQQQ"] as const).map((k) => ({
+  const series = kb.historyTickers.map((k) => ({
     name: k,
     color: COLORS[k],
     values: rows.map((r) => (r[k] / rows[0][k]) * 100),
@@ -135,11 +169,10 @@ function HistoryTool() {
           线性轴
         </button>
         <span className="text-[13.5px] text-base-content/65">
-          共同起点 {rows[0].month} = 100（QLD 成立于 2006-06-19，TQQQ 成立于
-          2010-02-09，共同价格历史自 2010-02-11；月线首点为 2010 年 2 月月末）
+          {kb.historyStartNote(rows[0].month)}
         </span>
       </div>
-      <LineChart series={series} log={log} />
+      <LineChart series={series} log={log} startLabel={rows[0]?.month} endLabel={rows.at(-1)?.month} />
       <div className="mt-4 overflow-x-auto">
         <table className="table table-sm w-full">
           <thead>
@@ -161,8 +194,7 @@ function HistoryTool() {
       </div>
       <Disclosure>
         口径：月末收盘价，拆股调整，未含股息；数据来源见页脚说明（更新于{" "}
-        {fetchedAt.slice(0, 10)}）。月线会掩盖月内波动，真实最大回撤更深；样本自
-        2010 年起以牛市为主，不含 2000 年与 2008 年熊市，历史倍数不预示未来表现。
+        {fetchedAt.slice(0, 10)}）。月线会掩盖月内波动，真实最大回撤更深；{kb.historySampleNote}
       </Disclosure>
     </div>
   );
@@ -170,17 +202,17 @@ function HistoryTool() {
 
 type StrategyResult = { name: string; color: string; values: number[] };
 
-function runBacktest(startIdx: number, initial: number, weight: number): StrategyResult[] {
+function runBacktest({ kb, rows }: ToolContext, startIdx: number, initial: number, weight: number): StrategyResult[] {
   const data = rows.slice(startIdx);
-  const bh = (k: "QQQ" | "QLD" | "TQQQ") =>
+  const bh = (k: string) =>
     data.map((r) => (r[k] / data[0][k]) * initial);
-  const rebalanced = (other: "CASH" | "TLT") => {
+  const rebalanced = (other: "CASH" | "BOND") => {
     let a = initial * weight;
     let b = initial * (1 - weight);
     const out = [initial];
     for (let i = 1; i < data.length; i++) {
-      a *= data[i].TQQQ / data[i - 1].TQQQ;
-      if (other === "TLT") b *= data[i].TLT / data[i - 1].TLT;
+      a *= data[i][kb.ticker] / data[i - 1][kb.ticker];
+      if (other === "BOND") b *= data[i][kb.bondTicker] / data[i - 1][kb.bondTicker];
       if (i % 3 === 0) {
         const total = a + b;
         a = total * weight;
@@ -195,8 +227,9 @@ function runBacktest(startIdx: number, initial: number, weight: number): Strateg
     const out = [initial];
     for (let i = 1; i < data.length; i++) {
       const win = rows.slice(Math.max(0, startIdx + i - 10), startIdx + i);
-      const ma = win.reduce((s, r) => s + r.QQQ, 0) / win.length;
-      if (data[i - 1].QQQ > ma) v *= data[i].TQQQ / data[i - 1].TQQQ;
+      const ma = win.reduce((s, r) => s + r[kb.underlyingTicker], 0) / win.length;
+      if (data[i - 1][kb.underlyingTicker] > ma)
+        v *= data[i][kb.ticker] / data[i - 1][kb.ticker];
       out.push(v);
     }
     return out;
@@ -207,36 +240,39 @@ function runBacktest(startIdx: number, initial: number, weight: number): Strateg
     let invested = 0;
     const out = [0];
     for (let i = 1; i < data.length; i++) {
-      shares += monthly / data[i].TQQQ;
+      shares += monthly / data[i][kb.ticker];
       invested += monthly;
-      out.push(shares * data[i].TQQQ);
+      out.push(shares * data[i][kb.ticker]);
     }
     void invested;
     return out;
   };
   return [
-    { name: "QQQ 买入持有", color: COLORS.QQQ, values: bh("QQQ") },
-    { name: "QLD 买入持有", color: COLORS.QLD, values: bh("QLD") },
-    { name: "TQQQ 买入持有", color: COLORS.TQQQ, values: bh("TQQQ") },
-    { name: `TQQQ ${Math.round(weight * 100)}% + 现金（季再平衡）`, color: "#9333ea", values: rebalanced("CASH") },
-    { name: `TQQQ ${Math.round(weight * 100)}% + TLT（季再平衡）`, color: COLORS.TLT, values: rebalanced("TLT") },
-    { name: "趋势过滤（QQQ>10月均线持有 TQQQ）", color: "#d97706", values: trend() },
-    { name: "TQQQ 定投（等额分期投入）", color: "#0891b2", values: dca() },
+    ...kb.historyTickers.map((k) => ({
+      name: `${k} 买入持有`,
+      color: COLORS[k],
+      values: bh(k),
+    })),
+    { name: `${kb.ticker} ${Math.round(weight * 100)}% + 现金（季再平衡）`, color: "#9333ea", values: rebalanced("CASH") },
+    { name: `${kb.ticker} ${Math.round(weight * 100)}% + ${kb.bondTicker}（季再平衡）`, color: COLORS[kb.bondTicker], values: rebalanced("BOND") },
+    { name: `趋势过滤（${kb.underlyingTicker}>10月均线持有 ${kb.ticker}）`, color: "#d97706", values: trend() },
+    { name: `${kb.ticker} 定投（等额分期投入）`, color: "#0891b2", values: dca() },
   ];
 }
 
-function BacktestTool() {
+function BacktestTool(ctx: ToolContext) {
+  const { kb, rows } = ctx;
   const years = useMemo(
     () => [...new Set(rows.map((r) => r.month.slice(0, 4)))],
-    [],
+    [rows],
   );
   const [startYear, setStartYear] = useState(years[0]);
   const [initial, setInitial] = useState(10000);
   const [weight, setWeight] = useState(0.5);
   const startIdx = Math.max(0, rows.findIndex((r) => r.month.startsWith(startYear)));
   const results = useMemo(
-    () => runBacktest(startIdx, initial, weight),
-    [startIdx, initial, weight],
+    () => runBacktest(ctx, startIdx, initial, weight),
+    [ctx, startIdx, initial, weight],
   );
   const months = rows.length - startIdx;
   return (
@@ -254,12 +290,12 @@ function BacktestTool() {
             onChange={(e) => setInitial(Math.max(100, Number(e.target.value) || 100))} />
         </label>
         <label className="form-control">
-          <span className="label-text mb-1">再平衡中 TQQQ 权重 {Math.round(weight * 100)}%</span>
+          <span className="label-text mb-1">再平衡中 {kb.ticker} 权重 {Math.round(weight * 100)}%</span>
           <input type="range" min={10} max={90} step={10} value={weight * 100}
             onChange={(e) => setWeight(Number(e.target.value) / 100)} className="range range-sm w-44" />
         </label>
       </div>
-      <LineChart series={results} log />
+      <LineChart series={results} log startLabel={rows[startIdx]?.month} endLabel={rows.at(-1)?.month} />
       <div className="mt-4 overflow-x-auto">
         <table className="table table-sm w-full">
           <thead>
@@ -283,8 +319,7 @@ function BacktestTool() {
         </table>
       </div>
       <Disclosure>
-        口径：月末收盘价，未含股息、税费与滑点；现金收益按 0 计算；定投为把初始资金等额分月投入，期末金额与一次性投入不可直接按年化比较。样本自
-        2010 年起以牛市为主，不含 2000/2008 熊市；滚动窗口高度重叠，任何「胜率」都不是独立样本概率。回测不预示未来表现。
+        口径：月末收盘价，未含股息、税费与滑点；现金收益按 0 计算；定投为把初始资金等额分月投入，期末金额与一次性投入不可直接按年化比较。{kb.backtestSampleNote}
       </Disclosure>
     </div>
   );
@@ -299,7 +334,7 @@ function mulberry32(seed: number) {
   };
 }
 
-function SimulatorTool() {
+function SimulatorTool({ kb }: ToolContext) {
   const [drift, setDrift] = useState(10);
   const [vol, setVol] = useState(20);
   const [years, setYears] = useState(5);
@@ -340,7 +375,7 @@ function SimulatorTool() {
     return {
       bands: [
         { name: "90 分位", color: "#16a34a", values: pct(0.9) },
-        { name: "中位数", color: COLORS.TQQQ, values: pct(0.5) },
+        { name: "中位数", color: COLORS[kb.ticker], values: pct(0.5) },
         { name: "10 分位", color: "#9333ea", values: pct(0.1) },
       ],
       median: finals[Math.floor(finals.length / 2)],
@@ -375,19 +410,19 @@ function SimulatorTool() {
         分位 {fmt(result.p90)}；跌至 10 以下的路径占 {fmt(result.ruinPct)}%。
       </p>
       <Disclosure>
-        模型：指数日收益服从正态分布，基金每日恰好 3 倍，未计费用、融资成本、跟踪误差与跳空；真实收益分布有厚尾，结果仅用于理解波动衰减与路径分布，不是预测。
+        模型：{kb.indexName}日收益服从正态分布，{kb.ticker} 每日恰好 3 倍，未计费用、融资成本、跟踪误差与跳空；真实收益分布有厚尾，结果仅用于理解波动衰减与路径分布，不是预测。
       </Disclosure>
     </div>
   );
 }
 
-function StressTool() {
+function StressTool({ kb }: ToolContext) {
   const [amount, setAmount] = useState(10000);
   const scenarios = [10, 20, 30, 40, 50];
   return (
     <div>
       <label className="form-control mb-4 max-w-xs">
-        <span className="label-text mb-1">TQQQ 持仓金额（美元）</span>
+        <span className="label-text mb-1">{kb.ticker} 持仓金额（美元）</span>
         <input type="number" className="input input-bordered input-sm" value={amount} min={0} step={1000}
           onChange={(e) => setAmount(Math.max(0, Number(e.target.value) || 0))} />
       </label>
@@ -419,8 +454,7 @@ function StressTool() {
         </table>
       </div>
       <Disclosure>
-        说明：单日口径只是极端情形的近似。多日下跌中，每日重置会使实际结果偏离「指数跌幅×3」：单边下跌时衰减相对较小，震荡下跌时额外损耗更大。2010
-        年以来月线样本中 TQQQ 最大回撤约 -79%（月内更深）。请先确认自己能承受的回撤，再决定仓位。
+        说明：单日口径只是极端情形的近似。多日下跌中，每日重置会使实际结果偏离「指数跌幅×3」：单边下跌时衰减相对较小，震荡下跌时额外损耗更大。{kb.stressHistoryNote}
       </Disclosure>
     </div>
   );
@@ -434,11 +468,25 @@ const TABS = [
 ] as const;
 
 export default function ToolsPanel({
+  project = "tqqq",
   defaultTab = "history",
 }: {
+  project?: LeveragedKbId;
   defaultTab?: (typeof TABS)[number]["id"];
 }) {
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>(defaultTab);
+  const priceFile = PRICE_FILES[project];
+  const ctx: ToolContext = useMemo(() => {
+    const kb = KNOWLEDGE_BASES[project];
+    // 数据文件可能包含标的上市前的月份（值为 null，如 prices-upro.json
+    // 自 1993 年起），工具只使用四标的齐全的共同历史区间。
+    const required = [...kb.historyTickers, kb.bondTicker];
+    const rows = priceFile.rows.filter((r) =>
+      required.every((k) => typeof r[k] === "number" && (r[k] as number) > 0),
+    ) as Row[];
+    return { kb, rows, fetchedAt: priceFile.fetchedAt };
+  }, [project, priceFile]);
+  const isPlaceholder = priceFile.source.includes("PLACEHOLDER");
   return (
     <div className="card-quiet p-5">
       <div role="tablist" className="tabs tabs-boxed mb-4 flex-wrap">
@@ -454,10 +502,17 @@ export default function ToolsPanel({
           </button>
         ))}
       </div>
-      {tab === "history" && <HistoryTool />}
-      {tab === "backtest" && <BacktestTool />}
-      {tab === "simulator" && <SimulatorTool />}
-      {tab === "stress" && <StressTool />}
+      {isPlaceholder && (
+        <div role="alert" className="risk-note mb-4">
+          占位测试数据：当前历史月线为前端自测占位数值，不是 {ctx.kb.ticker}/
+          {ctx.kb.midTicker}/{ctx.kb.underlyingTicker}/{ctx.kb.bondTicker}{" "}
+          真实行情，待真实数据文件替换后此提示自动消失。
+        </div>
+      )}
+      {tab === "history" && <HistoryTool {...ctx} />}
+      {tab === "backtest" && <BacktestTool {...ctx} />}
+      {tab === "simulator" && <SimulatorTool {...ctx} />}
+      {tab === "stress" && <StressTool {...ctx} />}
     </div>
   );
 }

@@ -9,7 +9,9 @@
     "astro": "astro",
     "check": "astro check",
     "update-prices": "node scripts/update-prices.mjs",
-    "clean": "rm -rf .astro dist"
+    "clean": "rm -rf .astro dist",
+    "update-prices-upro": "node scripts/update-prices-upro.mjs",
+    "update-prices-soxl": "node scripts/update-prices-soxl.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",

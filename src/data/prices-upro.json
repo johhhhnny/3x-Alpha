@@ -1,0 +1,2869 @@
+{
+ "source": "Yahoo Finance monthly close (split-adjusted, dividends not included)",
+ "fetchedAt": "2026-12-23T05:18:05.714Z",
+ "note": "月线为每月最后一个交易日收盘价（日线聚合）；SPY/SSO/UPRO/TMF 各自最早可用月起，上市前为 null。UPRO 官方成立日 2009-06-23，Yahoo 首个交易日 2009-06-25，三者（SPY/SSO/UPRO）共同首月为 2009-06（首点 2009-06-30 收盘）；TMF 首个交易日 2009-04-16。末点 2026-12 为未完月：2026-12-22 收盘（Yahoo 日线该日 close 尚未回填，取 chart meta regularMarketPrice，regularMarketTime=2026-12-22T21:00Z 美东收盘）。价格未含分红/分配。",
+ "firstTradeDate": {
+  "SPY": "1993-01-29",
+  "SSO": "2006-06-21",
+  "UPRO": "2009-06-25",
+  "TMF": "2009-04-16"
+ },
+ "rows": [
+  {
+   "month": "1993-01",
+   "SPY": 43.9375,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1993-02",
+   "SPY": 44.4063,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1993-03",
+   "SPY": 45.1875,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1993-04",
+   "SPY": 44.0313,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1993-05",
+   "SPY": 45.2188,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1993-06",
+   "SPY": 45.0625,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1993-07",
+   "SPY": 44.8438,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1993-08",
+   "SPY": 46.5625,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1993-09",
+   "SPY": 45.9375,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1993-10",
+   "SPY": 46.8438,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1993-11",
+   "SPY": 46.3438,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1993-12",
+   "SPY": 46.5938,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1994-01",
+   "SPY": 48.2188,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1994-02",
+   "SPY": 46.8125,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1994-03",
+   "SPY": 44.5938,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1994-04",
+   "SPY": 45.0938,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1994-05",
+   "SPY": 45.8125,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1994-06",
+   "SPY": 44.4688,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1994-07",
+   "SPY": 45.9063,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1994-08",
+   "SPY": 47.6563,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1994-09",
+   "SPY": 46.1719,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1994-10",
+   "SPY": 47.4844,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1994-11",
+   "SPY": 45.5938,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1994-12",
+   "SPY": 45.5625,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1995-01",
+   "SPY": 47.0938,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1995-02",
+   "SPY": 49.0156,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1995-03",
+   "SPY": 50.1094,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1995-04",
+   "SPY": 51.5938,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1995-05",
+   "SPY": 53.6406,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1995-06",
+   "SPY": 54.4063,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1995-07",
+   "SPY": 56.1563,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1995-08",
+   "SPY": 56.4063,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1995-09",
+   "SPY": 58.4844,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1995-10",
+   "SPY": 58.3125,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1995-11",
+   "SPY": 60.9063,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1995-12",
+   "SPY": 61.4844,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1996-01",
+   "SPY": 63.6719,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1996-02",
+   "SPY": 63.875,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1996-03",
+   "SPY": 64.6875,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1996-04",
+   "SPY": 65.3906,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1996-05",
+   "SPY": 66.875,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1996-06",
+   "SPY": 67.1094,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1996-07",
+   "SPY": 64.0938,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1996-08",
+   "SPY": 65.3281,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1996-09",
+   "SPY": 68.625,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1996-10",
+   "SPY": 70.8438,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1996-11",
+   "SPY": 76.0156,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1996-12",
+   "SPY": 73.8438,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1997-01",
+   "SPY": 78.4063,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1997-02",
+   "SPY": 79.1563,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1997-03",
+   "SPY": 75.375,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1997-04",
+   "SPY": 80.0938,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1997-05",
+   "SPY": 85.1563,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1997-06",
+   "SPY": 88.3125,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1997-07",
+   "SPY": 95.3125,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1997-08",
+   "SPY": 90.375,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1997-09",
+   "SPY": 94.375,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1997-10",
+   "SPY": 92.0625,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1997-11",
+   "SPY": 95.625,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1997-12",
+   "SPY": 97.0625,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1998-01",
+   "SPY": 98.3125,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1998-02",
+   "SPY": 105.125,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1998-03",
+   "SPY": 109.9375,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1998-04",
+   "SPY": 111.3438,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1998-05",
+   "SPY": 109.0313,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1998-06",
+   "SPY": 113.3125,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1998-07",
+   "SPY": 111.7813,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1998-08",
+   "SPY": 96,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1998-09",
+   "SPY": 101.75,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1998-10",
+   "SPY": 110,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1998-11",
+   "SPY": 116.125,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1998-12",
+   "SPY": 123.3125,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1999-01",
+   "SPY": 127.6563,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1999-02",
+   "SPY": 123.5625,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1999-03",
+   "SPY": 128.375,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1999-04",
+   "SPY": 133.25,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1999-05",
+   "SPY": 130.2031,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1999-06",
+   "SPY": 137,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1999-07",
+   "SPY": 132.75,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1999-08",
+   "SPY": 132.0625,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1999-09",
+   "SPY": 128.75,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1999-10",
+   "SPY": 137,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1999-11",
+   "SPY": 139.2813,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "1999-12",
+   "SPY": 146.875,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2000-01",
+   "SPY": 139.5625,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2000-02",
+   "SPY": 137.4375,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2000-03",
+   "SPY": 150.375,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2000-04",
+   "SPY": 145.0938,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2000-05",
+   "SPY": 142.8125,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2000-06",
+   "SPY": 145.2813,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2000-07",
+   "SPY": 143,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2000-08",
+   "SPY": 152.3438,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2000-09",
+   "SPY": 143.625,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2000-10",
+   "SPY": 142.9531,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2000-11",
+   "SPY": 132.2813,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2000-12",
+   "SPY": 131.1875,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2001-01",
+   "SPY": 137.02,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2001-02",
+   "SPY": 123.95,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2001-03",
+   "SPY": 116.69,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2001-04",
+   "SPY": 126.66,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2001-05",
+   "SPY": 125.95,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2001-06",
+   "SPY": 122.6,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2001-07",
+   "SPY": 121.35,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2001-08",
+   "SPY": 114.15,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2001-09",
+   "SPY": 104.44,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2001-10",
+   "SPY": 105.8,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2001-11",
+   "SPY": 114.05,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2001-12",
+   "SPY": 114.3,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2002-01",
+   "SPY": 113.18,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2002-02",
+   "SPY": 111.15,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2002-03",
+   "SPY": 114.52,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2002-04",
+   "SPY": 107.86,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2002-05",
+   "SPY": 107.22,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2002-06",
+   "SPY": 98.96,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2002-07",
+   "SPY": 91.16,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2002-08",
+   "SPY": 91.78,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2002-09",
+   "SPY": 81.79,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2002-10",
+   "SPY": 88.52,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2002-11",
+   "SPY": 93.98,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2002-12",
+   "SPY": 88.23,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2003-01",
+   "SPY": 86.06,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2003-02",
+   "SPY": 84.9,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2003-03",
+   "SPY": 84.74,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2003-04",
+   "SPY": 91.91,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2003-05",
+   "SPY": 96.95,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2003-06",
+   "SPY": 97.63,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2003-07",
+   "SPY": 99.39,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2003-08",
+   "SPY": 101.44,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2003-09",
+   "SPY": 99.95,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2003-10",
+   "SPY": 105.3,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2003-11",
+   "SPY": 106.45,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2003-12",
+   "SPY": 111.28,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2004-01",
+   "SPY": 113.48,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2004-02",
+   "SPY": 115.02,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2004-03",
+   "SPY": 113.1,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2004-04",
+   "SPY": 110.96,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2004-05",
+   "SPY": 112.86,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2004-06",
+   "SPY": 114.53,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2004-07",
+   "SPY": 110.84,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2004-08",
+   "SPY": 111.11,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2004-09",
+   "SPY": 111.76,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2004-10",
+   "SPY": 113.2,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2004-11",
+   "SPY": 117.89,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2004-12",
+   "SPY": 120.87,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2005-01",
+   "SPY": 118.16,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2005-02",
+   "SPY": 120.63,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2005-03",
+   "SPY": 117.96,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2005-04",
+   "SPY": 115.75,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2005-05",
+   "SPY": 119.48,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2005-06",
+   "SPY": 119.18,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2005-07",
+   "SPY": 123.74,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2005-08",
+   "SPY": 122.58,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2005-09",
+   "SPY": 123.04,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2005-10",
+   "SPY": 120.13,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2005-11",
+   "SPY": 125.41,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2005-12",
+   "SPY": 124.51,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2006-01",
+   "SPY": 127.5,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2006-02",
+   "SPY": 128.23,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2006-03",
+   "SPY": 129.83,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2006-04",
+   "SPY": 131.47,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2006-05",
+   "SPY": 127.51,
+   "SSO": null,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2006-06",
+   "SPY": 127.28,
+   "SSO": 4.5906,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2006-07",
+   "SPY": 127.85,
+   "SSO": 4.6125,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2006-08",
+   "SPY": 130.64,
+   "SSO": 4.8088,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2006-09",
+   "SPY": 133.58,
+   "SSO": 5.0344,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2006-10",
+   "SPY": 137.79,
+   "SSO": 5.3125,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2006-11",
+   "SPY": 140.53,
+   "SSO": 5.4906,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2006-12",
+   "SPY": 141.62,
+   "SSO": 5.3938,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2007-01",
+   "SPY": 143.75,
+   "SSO": 5.5081,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2007-02",
+   "SPY": 140.93,
+   "SSO": 5.2562,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2007-03",
+   "SPY": 142,
+   "SSO": 5.3406,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2007-04",
+   "SPY": 148.29,
+   "SSO": 5.7981,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2007-05",
+   "SPY": 153.32,
+   "SSO": 6.1556,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2007-06",
+   "SPY": 150.43,
+   "SSO": 5.9063,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2007-07",
+   "SPY": 145.72,
+   "SSO": 5.4906,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2007-08",
+   "SPY": 147.59,
+   "SSO": 5.5512,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2007-09",
+   "SPY": 152.58,
+   "SSO": 5.9675,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2007-10",
+   "SPY": 154.65,
+   "SSO": 6.0931,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2007-11",
+   "SPY": 148.66,
+   "SSO": 5.575,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2007-12",
+   "SPY": 146.21,
+   "SSO": 5.175,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2008-01",
+   "SPY": 137.37,
+   "SSO": 4.5094,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2008-02",
+   "SPY": 133.82,
+   "SSO": 4.265,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2008-03",
+   "SPY": 131.97,
+   "SSO": 4.125,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2008-04",
+   "SPY": 138.26,
+   "SSO": 4.5106,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2008-05",
+   "SPY": 140.35,
+   "SSO": 4.6169,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2008-06",
+   "SPY": 127.98,
+   "SSO": 3.8525,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2008-07",
+   "SPY": 126.83,
+   "SSO": 3.7544,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2008-08",
+   "SPY": 128.79,
+   "SSO": 3.8387,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2008-09",
+   "SPY": 115.99,
+   "SSO": 3.0775,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2008-10",
+   "SPY": 96.83,
+   "SSO": 2.0025,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2008-11",
+   "SPY": 90.09,
+   "SSO": 1.6625,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2008-12",
+   "SPY": 90.24,
+   "SSO": 1.6419,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2009-01",
+   "SPY": 82.83,
+   "SSO": 1.3713,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2009-02",
+   "SPY": 73.93,
+   "SSO": 1.0819,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2009-03",
+   "SPY": 79.52,
+   "SSO": 1.2331,
+   "UPRO": null,
+   "TMF": null
+  },
+  {
+   "month": "2009-04",
+   "SPY": 87.42,
+   "SSO": 1.4837,
+   "UPRO": null,
+   "TMF": 121.525
+  },
+  {
+   "month": "2009-05",
+   "SPY": 92.53,
+   "SSO": 1.65,
+   "UPRO": null,
+   "TMF": 103.825
+  },
+  {
+   "month": "2009-06",
+   "SPY": 91.95,
+   "SSO": 1.6337,
+   "UPRO": 1.2039,
+   "TMF": 103.8
+  },
+  {
+   "month": "2009-07",
+   "SPY": 98.81,
+   "SSO": 1.87,
+   "UPRO": 1.4708,
+   "TMF": 104.1
+  },
+  {
+   "month": "2009-08",
+   "SPY": 102.46,
+   "SSO": 2.0081,
+   "UPRO": 1.6322,
+   "TMF": 110.175
+  },
+  {
+   "month": "2009-09",
+   "SPY": 105.59,
+   "SSO": 2.145,
+   "UPRO": 1.7999,
+   "TMF": 117.475
+  },
+  {
+   "month": "2009-10",
+   "SPY": 103.56,
+   "SSO": 2.0531,
+   "UPRO": 1.6757,
+   "TMF": 106.375
+  },
+  {
+   "month": "2009-11",
+   "SPY": 109.94,
+   "SSO": 2.3063,
+   "UPRO": 1.9906,
+   "TMF": 98.5
+  },
+  {
+   "month": "2009-12",
+   "SPY": 111.44,
+   "SSO": 2.39,
+   "UPRO": 2.0926,
+   "TMF": 78
+  },
+  {
+   "month": "2010-01",
+   "SPY": 107.39,
+   "SSO": 2.2106,
+   "UPRO": 1.8585,
+   "TMF": 83.725
+  },
+  {
+   "month": "2010-02",
+   "SPY": 110.74,
+   "SSO": 2.3456,
+   "UPRO": 2.0246,
+   "TMF": 82.2
+  },
+  {
+   "month": "2010-03",
+   "SPY": 117,
+   "SSO": 2.6256,
+   "UPRO": 2.4064,
+   "TMF": 76.3
+  },
+  {
+   "month": "2010-04",
+   "SPY": 118.81,
+   "SSO": 2.6994,
+   "UPRO": 2.5046,
+   "TMF": 83.9
+  },
+  {
+   "month": "2010-05",
+   "SPY": 109.37,
+   "SSO": 2.265,
+   "UPRO": 1.8997,
+   "TMF": 97.775
+  },
+  {
+   "month": "2010-06",
+   "SPY": 103.22,
+   "SSO": 2.0131,
+   "UPRO": 1.5828,
+   "TMF": 113.525
+  },
+  {
+   "month": "2010-07",
+   "SPY": 110.27,
+   "SSO": 2.2963,
+   "UPRO": 1.9179,
+   "TMF": 109.1
+  },
+  {
+   "month": "2010-08",
+   "SPY": 105.31,
+   "SSO": 2.0838,
+   "UPRO": 1.6597,
+   "TMF": 137.4
+  },
+  {
+   "month": "2010-09",
+   "SPY": 114.13,
+   "SSO": 2.4606,
+   "UPRO": 2.1217,
+   "TMF": 124.725
+  },
+  {
+   "month": "2010-10",
+   "SPY": 118.49,
+   "SSO": 2.6469,
+   "UPRO": 2.3644,
+   "TMF": 107.8
+  },
+  {
+   "month": "2010-11",
+   "SPY": 118.49,
+   "SSO": 2.6363,
+   "UPRO": 2.345,
+   "TMF": 101.3
+  },
+  {
+   "month": "2010-12",
+   "SPY": 125.75,
+   "SSO": 3.0031,
+   "UPRO": 2.846,
+   "TMF": 86.125
+  },
+  {
+   "month": "2011-01",
+   "SPY": 128.68,
+   "SSO": 3.1331,
+   "UPRO": 3.0328,
+   "TMF": 78.025
+  },
+  {
+   "month": "2011-02",
+   "SPY": 133.15,
+   "SSO": 3.3506,
+   "UPRO": 3.3479,
+   "TMF": 81.525
+  },
+  {
+   "month": "2011-03",
+   "SPY": 132.59,
+   "SSO": 3.3294,
+   "UPRO": 3.3212,
+   "TMF": 81.075
+  },
+  {
+   "month": "2011-04",
+   "SPY": 136.43,
+   "SSO": 3.5206,
+   "UPRO": 3.6112,
+   "TMF": 86.4
+  },
+  {
+   "month": "2011-05",
+   "SPY": 134.9,
+   "SSO": 3.4369,
+   "UPRO": 3.4692,
+   "TMF": 95.35
+  },
+  {
+   "month": "2011-06",
+   "SPY": 131.97,
+   "SSO": 3.3056,
+   "UPRO": 3.2654,
+   "TMF": 88.3
+  },
+  {
+   "month": "2011-07",
+   "SPY": 129.33,
+   "SSO": 3.1662,
+   "UPRO": 3.0567,
+   "TMF": 100.025
+  },
+  {
+   "month": "2011-08",
+   "SPY": 122.22,
+   "SSO": 2.7606,
+   "UPRO": 2.4121,
+   "TMF": 127.375
+  },
+  {
+   "month": "2011-09",
+   "SPY": 113.15,
+   "SSO": 2.3731,
+   "UPRO": 1.9117,
+   "TMF": 180.05
+  },
+  {
+   "month": "2011-10",
+   "SPY": 125.5,
+   "SSO": 2.8906,
+   "UPRO": 2.535,
+   "TMF": 156.875
+  },
+  {
+   "month": "2011-11",
+   "SPY": 124.99,
+   "SSO": 2.8456,
+   "UPRO": 2.45,
+   "TMF": 164.55
+  },
+  {
+   "month": "2011-12",
+   "SPY": 125.5,
+   "SSO": 2.8994,
+   "UPRO": 2.5062,
+   "TMF": 178.8
+  },
+  {
+   "month": "2012-01",
+   "SPY": 131.32,
+   "SSO": 3.1594,
+   "UPRO": 2.8546,
+   "TMF": 176.125
+  },
+  {
+   "month": "2012-02",
+   "SPY": 137.02,
+   "SSO": 3.4262,
+   "UPRO": 3.2325,
+   "TMF": 162.125
+  },
+  {
+   "month": "2012-03",
+   "SPY": 140.81,
+   "SSO": 3.6475,
+   "UPRO": 3.5329,
+   "TMF": 140.9
+  },
+  {
+   "month": "2012-04",
+   "SPY": 139.87,
+   "SSO": 3.5887,
+   "UPRO": 3.4488,
+   "TMF": 161.15
+  },
+  {
+   "month": "2012-05",
+   "SPY": 131.47,
+   "SSO": 3.1806,
+   "UPRO": 2.8504,
+   "TMF": 207.725
+  },
+  {
+   "month": "2012-06",
+   "SPY": 136.1,
+   "SSO": 3.4081,
+   "UPRO": 3.1762,
+   "TMF": 195.725
+  },
+  {
+   "month": "2012-07",
+   "SPY": 137.71,
+   "SSO": 3.4944,
+   "UPRO": 3.2879,
+   "TMF": 218.1
+  },
+  {
+   "month": "2012-08",
+   "SPY": 141.16,
+   "SSO": 3.6556,
+   "UPRO": 3.5025,
+   "TMF": 208.05
+  },
+  {
+   "month": "2012-09",
+   "SPY": 143.97,
+   "SSO": 3.8263,
+   "UPRO": 3.7658,
+   "TMF": 191.675
+  },
+  {
+   "month": "2012-10",
+   "SPY": 141.35,
+   "SSO": 3.6675,
+   "UPRO": 3.5412,
+   "TMF": 187.6
+  },
+  {
+   "month": "2012-11",
+   "SPY": 142.15,
+   "SSO": 3.7019,
+   "UPRO": 3.5771,
+   "TMF": 194.925
+  },
+  {
+   "month": "2012-12",
+   "SPY": 142.41,
+   "SSO": 3.7719,
+   "UPRO": 3.6771,
+   "TMF": 179.525
+  },
+  {
+   "month": "2013-01",
+   "SPY": 149.7,
+   "SSO": 4.1594,
+   "UPRO": 4.2429,
+   "TMF": 162.325
+  },
+  {
+   "month": "2013-02",
+   "SPY": 151.61,
+   "SSO": 4.2494,
+   "UPRO": 4.3942,
+   "TMF": 167.825
+  },
+  {
+   "month": "2013-03",
+   "SPY": 156.67,
+   "SSO": 4.5613,
+   "UPRO": 4.8783,
+   "TMF": 164.725
+  },
+  {
+   "month": "2013-04",
+   "SPY": 159.68,
+   "SSO": 4.7375,
+   "UPRO": 5.1442,
+   "TMF": 188.2
+  },
+  {
+   "month": "2013-05",
+   "SPY": 163.45,
+   "SSO": 4.9531,
+   "UPRO": 5.4942,
+   "TMF": 151.225
+  },
+  {
+   "month": "2013-06",
+   "SPY": 160.42,
+   "SSO": 4.7956,
+   "UPRO": 5.205,
+   "TMF": 135.325
+  },
+  {
+   "month": "2013-07",
+   "SPY": 168.71,
+   "SSO": 5.295,
+   "UPRO": 6.0592,
+   "TMF": 125.3
+  },
+  {
+   "month": "2013-08",
+   "SPY": 163.65,
+   "SSO": 4.9731,
+   "UPRO": 5.5008,
+   "TMF": 119.7
+  },
+  {
+   "month": "2013-09",
+   "SPY": 168.01,
+   "SSO": 5.29,
+   "UPRO": 6.0258,
+   "TMF": 121.325
+  },
+  {
+   "month": "2013-10",
+   "SPY": 175.79,
+   "SSO": 5.77,
+   "UPRO": 6.855,
+   "TMF": 126.325
+  },
+  {
+   "month": "2013-11",
+   "SPY": 181,
+   "SSO": 6.1031,
+   "UPRO": 7.4633,
+   "TMF": 115.975
+  },
+  {
+   "month": "2013-12",
+   "SPY": 184.69,
+   "SSO": 6.41,
+   "UPRO": 8.0258,
+   "TMF": 109
+  },
+  {
+   "month": "2014-01",
+   "SPY": 178.18,
+   "SSO": 5.9462,
+   "UPRO": 7.1658,
+   "TMF": 130.225
+  },
+  {
+   "month": "2014-02",
+   "SPY": 186.29,
+   "SSO": 6.485,
+   "UPRO": 8.1442,
+   "TMF": 132.35
+  },
+  {
+   "month": "2014-03",
+   "SPY": 187.01,
+   "SSO": 6.5819,
+   "UPRO": 8.3192,
+   "TMF": 134.675
+  },
+  {
+   "month": "2014-04",
+   "SPY": 188.31,
+   "SSO": 6.6631,
+   "UPRO": 8.4567,
+   "TMF": 142.7
+  },
+  {
+   "month": "2014-05",
+   "SPY": 192.68,
+   "SSO": 6.9569,
+   "UPRO": 9.0167,
+   "TMF": 155.25
+  },
+  {
+   "month": "2014-06",
+   "SPY": 195.72,
+   "SSO": 7.2362,
+   "UPRO": 9.5717,
+   "TMF": 153.7
+  },
+  {
+   "month": "2014-07",
+   "SPY": 193.09,
+   "SSO": 7.0281,
+   "UPRO": 9.1467,
+   "TMF": 156.175
+  },
+  {
+   "month": "2014-08",
+   "SPY": 200.71,
+   "SSO": 7.5813,
+   "UPRO": 10.24,
+   "TMF": 178.7
+  },
+  {
+   "month": "2014-09",
+   "SPY": 197.02,
+   "SSO": 7.3556,
+   "UPRO": 9.78,
+   "TMF": 166.825
+  },
+  {
+   "month": "2014-10",
+   "SPY": 201.66,
+   "SSO": 7.6775,
+   "UPRO": 10.37,
+   "TMF": 180.275
+  },
+  {
+   "month": "2014-11",
+   "SPY": 207.2,
+   "SSO": 8.1025,
+   "UPRO": 11.235,
+   "TMF": 196.65
+  },
+  {
+   "month": "2014-12",
+   "SPY": 205.54,
+   "SSO": 8.0194,
+   "UPRO": 11.0508,
+   "TMF": 215.1
+  },
+  {
+   "month": "2015-01",
+   "SPY": 199.45,
+   "SSO": 7.5262,
+   "UPRO": 10.0042,
+   "TMF": 281.8
+  },
+  {
+   "month": "2015-02",
+   "SPY": 210.66,
+   "SSO": 8.3844,
+   "UPRO": 11.7533,
+   "TMF": 231.45
+  },
+  {
+   "month": "2015-03",
+   "SPY": 206.43,
+   "SSO": 8.0813,
+   "UPRO": 11.1217,
+   "TMF": 237.4
+  },
+  {
+   "month": "2015-04",
+   "SPY": 208.46,
+   "SSO": 8.23,
+   "UPRO": 11.41,
+   "TMF": 212.95
+  },
+  {
+   "month": "2015-05",
+   "SPY": 211.14,
+   "SSO": 8.42,
+   "UPRO": 11.8017,
+   "TMF": 196.1
+  },
+  {
+   "month": "2015-06",
+   "SPY": 205.85,
+   "SSO": 8.0662,
+   "UPRO": 11.0667,
+   "TMF": 171.6
+  },
+  {
+   "month": "2015-07",
+   "SPY": 210.5,
+   "SSO": 8.4063,
+   "UPRO": 11.75,
+   "TMF": 194.6
+  },
+  {
+   "month": "2015-08",
+   "SPY": 197.67,
+   "SSO": 7.3575,
+   "UPRO": 9.5333,
+   "TMF": 189.25
+  },
+  {
+   "month": "2015-09",
+   "SPY": 191.63,
+   "SSO": 6.95,
+   "UPRO": 8.71,
+   "TMF": 198.9
+  },
+  {
+   "month": "2015-10",
+   "SPY": 207.93,
+   "SSO": 8.1625,
+   "UPRO": 11.0433,
+   "TMF": 195.45
+  },
+  {
+   "month": "2015-11",
+   "SPY": 208.69,
+   "SSO": 8.2113,
+   "UPRO": 11.1333,
+   "TMF": 190.15
+  },
+  {
+   "month": "2015-12",
+   "SPY": 203.87,
+   "SSO": 7.875,
+   "UPRO": 10.4367,
+   "TMF": 185.575
+  },
+  {
+   "month": "2016-01",
+   "SPY": 193.72,
+   "SSO": 7.0588,
+   "UPRO": 8.8317,
+   "TMF": 218.5
+  },
+  {
+   "month": "2016-02",
+   "SPY": 193.56,
+   "SSO": 7.015,
+   "UPRO": 8.6833,
+   "TMF": 237.525
+  },
+  {
+   "month": "2016-03",
+   "SPY": 205.52,
+   "SSO": 7.9775,
+   "UPRO": 10.55,
+   "TMF": 236
+  },
+  {
+   "month": "2016-04",
+   "SPY": 206.33,
+   "SSO": 8.025,
+   "UPRO": 10.635,
+   "TMF": 230.35
+  },
+  {
+   "month": "2016-05",
+   "SPY": 209.84,
+   "SSO": 8.28,
+   "UPRO": 11.13,
+   "TMF": 234.625
+  },
+  {
+   "month": "2016-06",
+   "SPY": 209.48,
+   "SSO": 8.2825,
+   "UPRO": 11.0933,
+   "TMF": 284.425
+  },
+  {
+   "month": "2016-07",
+   "SPY": 217.12,
+   "SSO": 8.895,
+   "UPRO": 12.3283,
+   "TMF": 301.7
+  },
+  {
+   "month": "2016-08",
+   "SPY": 217.38,
+   "SSO": 8.9038,
+   "UPRO": 12.3417,
+   "TMF": 290.9
+  },
+  {
+   "month": "2016-09",
+   "SPY": 216.3,
+   "SSO": 8.8713,
+   "UPRO": 12.2733,
+   "TMF": 277
+  },
+  {
+   "month": "2016-10",
+   "SPY": 212.55,
+   "SSO": 8.545,
+   "UPRO": 11.5833,
+   "TMF": 240.1
+  },
+  {
+   "month": "2016-11",
+   "SPY": 220.38,
+   "SSO": 9.1625,
+   "UPRO": 12.8633,
+   "TMF": 182.7
+  },
+  {
+   "month": "2016-12",
+   "SPY": 223.53,
+   "SSO": 9.5175,
+   "UPRO": 13.63,
+   "TMF": 180.9
+  },
+  {
+   "month": "2017-01",
+   "SPY": 227.53,
+   "SSO": 9.8475,
+   "UPRO": 14.33,
+   "TMF": 183.6
+  },
+  {
+   "month": "2017-02",
+   "SPY": 236.47,
+   "SSO": 10.6187,
+   "UPRO": 16.0367,
+   "TMF": 191.7
+  },
+  {
+   "month": "2017-03",
+   "SPY": 235.74,
+   "SSO": 10.605,
+   "UPRO": 16.0017,
+   "TMF": 187.2
+  },
+  {
+   "month": "2017-04",
+   "SPY": 238.08,
+   "SSO": 10.8013,
+   "UPRO": 16.445,
+   "TMF": 195.5
+  },
+  {
+   "month": "2017-05",
+   "SPY": 241.44,
+   "SSO": 11.0763,
+   "UPRO": 17.0533,
+   "TMF": 205.6
+  },
+  {
+   "month": "2017-06",
+   "SPY": 241.8,
+   "SSO": 11.1812,
+   "UPRO": 17.3117,
+   "TMF": 209.5
+  },
+  {
+   "month": "2017-07",
+   "SPY": 246.77,
+   "SSO": 11.6225,
+   "UPRO": 18.3283,
+   "TMF": 204.4
+  },
+  {
+   "month": "2017-08",
+   "SPY": 247.49,
+   "SSO": 11.6587,
+   "UPRO": 18.3667,
+   "TMF": 225.1
+  },
+  {
+   "month": "2017-09",
+   "SPY": 251.23,
+   "SSO": 12.0925,
+   "UPRO": 19.4117,
+   "TMF": 208.7
+  },
+  {
+   "month": "2017-10",
+   "SPY": 257.15,
+   "SSO": 12.64,
+   "UPRO": 20.7383,
+   "TMF": 207.6
+  },
+  {
+   "month": "2017-11",
+   "SPY": 265.01,
+   "SSO": 13.3825,
+   "UPRO": 22.5783,
+   "TMF": 211.2
+  },
+  {
+   "month": "2017-12",
+   "SPY": 266.86,
+   "SSO": 13.6788,
+   "UPRO": 23.3583,
+   "TMF": 221.1
+  },
+  {
+   "month": "2018-01",
+   "SPY": 281.9,
+   "SSO": 15.2063,
+   "UPRO": 27.6133,
+   "TMF": 199.5
+  },
+  {
+   "month": "2018-02",
+   "SPY": 271.65,
+   "SSO": 13.9788,
+   "UPRO": 23.8767,
+   "TMF": 180.4
+  },
+  {
+   "month": "2018-03",
+   "SPY": 263.15,
+   "SSO": 13.185,
+   "UPRO": 21.7883,
+   "TMF": 195.3
+  },
+  {
+   "month": "2018-04",
+   "SPY": 264.51,
+   "SSO": 13.2113,
+   "UPRO": 21.7583,
+   "TMF": 182.2
+  },
+  {
+   "month": "2018-05",
+   "SPY": 270.94,
+   "SSO": 13.7937,
+   "UPRO": 23.165,
+   "TMF": 191.8
+  },
+  {
+   "month": "2018-06",
+   "SPY": 271.28,
+   "SSO": 13.9113,
+   "UPRO": 23.44,
+   "TMF": 193.6
+  },
+  {
+   "month": "2018-07",
+   "SPY": 281.33,
+   "SSO": 14.8975,
+   "UPRO": 25.955,
+   "TMF": 184.5
+  },
+  {
+   "month": "2018-08",
+   "SPY": 290.31,
+   "SSO": 15.8138,
+   "UPRO": 28.315,
+   "TMF": 190.7
+  },
+  {
+   "month": "2018-09",
+   "SPY": 290.72,
+   "SSO": 15.94,
+   "UPRO": 28.635,
+   "TMF": 173.4
+  },
+  {
+   "month": "2018-10",
+   "SPY": 270.63,
+   "SSO": 13.7063,
+   "UPRO": 22.685,
+   "TMF": 157.6
+  },
+  {
+   "month": "2018-11",
+   "SPY": 275.65,
+   "SSO": 14.1375,
+   "UPRO": 23.655,
+   "TMF": 165.1
+  },
+  {
+   "month": "2018-12",
+   "SPY": 249.92,
+   "SSO": 11.6025,
+   "UPRO": 17.39,
+   "TMF": 193.7
+  },
+  {
+   "month": "2019-01",
+   "SPY": 269.93,
+   "SSO": 13.4275,
+   "UPRO": 21.545,
+   "TMF": 194.5
+  },
+  {
+   "month": "2019-02",
+   "SPY": 278.68,
+   "SSO": 14.2612,
+   "UPRO": 23.545,
+   "TMF": 185.7
+  },
+  {
+   "month": "2019-03",
+   "SPY": 282.48,
+   "SSO": 14.725,
+   "UPRO": 24.64,
+   "TMF": 216.5
+  },
+  {
+   "month": "2019-04",
+   "SPY": 294.02,
+   "SSO": 15.8612,
+   "UPRO": 27.55,
+   "TMF": 202.3
+  },
+  {
+   "month": "2019-05",
+   "SPY": 275.27,
+   "SSO": 13.835,
+   "UPRO": 22.345,
+   "TMF": 245
+  },
+  {
+   "month": "2019-06",
+   "SPY": 293,
+   "SSO": 15.7513,
+   "UPRO": 27.075,
+   "TMF": 249
+  },
+  {
+   "month": "2019-07",
+   "SPY": 297.43,
+   "SSO": 16.1475,
+   "UPRO": 28.105,
+   "TMF": 249.8
+  },
+  {
+   "month": "2019-08",
+   "SPY": 292.45,
+   "SSO": 15.495,
+   "UPRO": 26.245,
+   "TMF": 337.5
+  },
+  {
+   "month": "2019-09",
+   "SPY": 296.77,
+   "SSO": 16.0562,
+   "UPRO": 27.635,
+   "TMF": 306.3
+  },
+  {
+   "month": "2019-10",
+   "SPY": 303.33,
+   "SSO": 16.6987,
+   "UPRO": 29.21,
+   "TMF": 293.7
+  },
+  {
+   "month": "2019-11",
+   "SPY": 314.31,
+   "SSO": 17.8787,
+   "UPRO": 32.345,
+   "TMF": 287.8
+  },
+  {
+   "month": "2019-12",
+   "SPY": 321.86,
+   "SSO": 18.855,
+   "UPRO": 35.005,
+   "TMF": 258.4
+  },
+  {
+   "month": "2020-01",
+   "SPY": 321.73,
+   "SSO": 18.7725,
+   "UPRO": 34.685,
+   "TMF": 319.9
+  },
+  {
+   "month": "2020-02",
+   "SPY": 296.26,
+   "SSO": 15.87,
+   "UPRO": 26.695,
+   "TMF": 377.2
+  },
+  {
+   "month": "2020-03",
+   "SPY": 257.75,
+   "SSO": 11.1138,
+   "UPRO": 13.815,
+   "TMF": 421.1
+  },
+  {
+   "month": "2020-04",
+   "SPY": 290.48,
+   "SSO": 13.9125,
+   "UPRO": 18.95,
+   "TMF": 432.4
+  },
+  {
+   "month": "2020-05",
+   "SPY": 304.32,
+   "SSO": 15.1862,
+   "UPRO": 21.485,
+   "TMF": 404.4
+  },
+  {
+   "month": "2020-06",
+   "SPY": 308.36,
+   "SSO": 15.635,
+   "UPRO": 22.18,
+   "TMF": 406.6
+  },
+  {
+   "month": "2020-07",
+   "SPY": 326.52,
+   "SSO": 17.4625,
+   "UPRO": 26.105,
+   "TMF": 460
+  },
+  {
+   "month": "2020-08",
+   "SPY": 349.31,
+   "SSO": 19.9575,
+   "UPRO": 31.86,
+   "TMF": 391.5
+  },
+  {
+   "month": "2020-09",
+   "SPY": 334.89,
+   "SSO": 18.3675,
+   "UPRO": 27.955,
+   "TMF": 399.9
+  },
+  {
+   "month": "2020-10",
+   "SPY": 326.54,
+   "SSO": 17.38,
+   "UPRO": 25.585,
+   "TMF": 358.5
+  },
+  {
+   "month": "2020-11",
+   "SPY": 362.06,
+   "SSO": 21.2925,
+   "UPRO": 34.59,
+   "TMF": 373.7
+  },
+  {
+   "month": "2020-12",
+   "SPY": 373.88,
+   "SSO": 22.8375,
+   "UPRO": 38.43,
+   "TMF": 351.4
+  },
+  {
+   "month": "2021-01",
+   "SPY": 370.07,
+   "SSO": 22.3125,
+   "UPRO": 37.005,
+   "TMF": 313.3
+  },
+  {
+   "month": "2021-02",
+   "SPY": 380.36,
+   "SSO": 23.4925,
+   "UPRO": 39.87,
+   "TMF": 260.7
+  },
+  {
+   "month": "2021-03",
+   "SPY": 396.33,
+   "SSO": 25.5775,
+   "UPRO": 45.17,
+   "TMF": 220.4
+  },
+  {
+   "month": "2021-04",
+   "SPY": 417.3,
+   "SSO": 28.29,
+   "UPRO": 52.475,
+   "TMF": 234.4
+  },
+  {
+   "month": "2021-05",
+   "SPY": 420.04,
+   "SSO": 28.5975,
+   "UPRO": 53.19,
+   "TMF": 233.6
+  },
+  {
+   "month": "2021-06",
+   "SPY": 428.06,
+   "SSO": 29.835,
+   "UPRO": 56.695,
+   "TMF": 264.7
+  },
+  {
+   "month": "2021-07",
+   "SPY": 438.51,
+   "SSO": 31.2275,
+   "UPRO": 60.625,
+   "TMF": 293.6
+  },
+  {
+   "month": "2021-08",
+   "SPY": 451.56,
+   "SSO": 33.0775,
+   "UPRO": 66.065,
+   "TMF": 289.6
+  },
+  {
+   "month": "2021-09",
+   "SPY": 429.14,
+   "SSO": 29.955,
+   "UPRO": 56.855,
+   "TMF": 262.8
+  },
+  {
+   "month": "2021-10",
+   "SPY": 459.25,
+   "SSO": 34.2325,
+   "UPRO": 69.305,
+   "TMF": 281.4
+  },
+  {
+   "month": "2021-11",
+   "SPY": 455.56,
+   "SSO": 33.645,
+   "UPRO": 67.425,
+   "TMF": 302.2
+  },
+  {
+   "month": "2021-12",
+   "SPY": 474.96,
+   "SSO": 36.5925,
+   "UPRO": 76.28,
+   "TMF": 281.4
+  },
+  {
+   "month": "2022-01",
+   "SPY": 449.91,
+   "SSO": 32.715,
+   "UPRO": 64.16,
+   "TMF": 248.2
+  },
+  {
+   "month": "2022-02",
+   "SPY": 436.63,
+   "SSO": 30.66,
+   "UPRO": 57.84,
+   "TMF": 234.6
+  },
+  {
+   "month": "2022-03",
+   "SPY": 451.64,
+   "SSO": 32.805,
+   "UPRO": 63.63,
+   "TMF": 195.7
+  },
+  {
+   "month": "2022-04",
+   "SPY": 412,
+   "SSO": 27.1,
+   "UPRO": 47.46,
+   "TMF": 143.6
+  },
+  {
+   "month": "2022-05",
+   "SPY": 412.93,
+   "SSO": 26.96,
+   "UPRO": 46.45,
+   "TMF": 132.2
+  },
+  {
+   "month": "2022-06",
+   "SPY": 377.25,
+   "SSO": 22.45,
+   "UPRO": 34.87,
+   "TMF": 124.9
+  },
+  {
+   "month": "2022-07",
+   "SPY": 411.99,
+   "SSO": 26.645,
+   "UPRO": 44.85,
+   "TMF": 133
+  },
+  {
+   "month": "2022-08",
+   "SPY": 395.18,
+   "SSO": 24.33,
+   "UPRO": 38.87,
+   "TMF": 113.7
+  },
+  {
+   "month": "2022-09",
+   "SPY": 357.18,
+   "SSO": 19.86,
+   "UPRO": 28.41,
+   "TMF": 85.7
+  },
+  {
+   "month": "2022-10",
+   "SPY": 386.21,
+   "SSO": 22.985,
+   "UPRO": 34.96,
+   "TMF": 69.6
+  },
+  {
+   "month": "2022-11",
+   "SPY": 407.68,
+   "SSO": 25.31,
+   "UPRO": 39.99,
+   "TMF": 84.5
+  },
+  {
+   "month": "2022-12",
+   "SPY": 382.43,
+   "SSO": 22.225,
+   "UPRO": 32.77,
+   "TMF": 76.2
+  },
+  {
+   "month": "2023-01",
+   "SPY": 406.48,
+   "SSO": 24.94,
+   "UPRO": 38.71,
+   "TMF": 93.2
+  },
+  {
+   "month": "2023-02",
+   "SPY": 396.26,
+   "SSO": 23.535,
+   "UPRO": 35.33,
+   "TMF": 79
+  },
+  {
+   "month": "2023-03",
+   "SPY": 409.39,
+   "SSO": 25.1,
+   "UPRO": 38.57,
+   "TMF": 88.8
+  },
+  {
+   "month": "2023-04",
+   "SPY": 415.93,
+   "SSO": 25.745,
+   "UPRO": 39.96,
+   "TMF": 88.5
+  },
+  {
+   "month": "2023-05",
+   "SPY": 417.85,
+   "SSO": 25.82,
+   "UPRO": 39.9,
+   "TMF": 79.2
+  },
+  {
+   "month": "2023-06",
+   "SPY": 443.28,
+   "SSO": 29.075,
+   "UPRO": 47.38,
+   "TMF": 78
+  },
+  {
+   "month": "2023-07",
+   "SPY": 457.79,
+   "SSO": 30.845,
+   "UPRO": 51.62,
+   "TMF": 71.2
+  },
+  {
+   "month": "2023-08",
+   "SPY": 450.35,
+   "SSO": 29.605,
+   "UPRO": 48.33,
+   "TMF": 63.4
+  },
+  {
+   "month": "2023-09",
+   "SPY": 427.48,
+   "SSO": 26.69,
+   "UPRO": 41.17,
+   "TMF": 48.2
+  },
+  {
+   "month": "2023-10",
+   "SPY": 418.2,
+   "SSO": 25.355,
+   "UPRO": 37.92,
+   "TMF": 39.8
+  },
+  {
+   "month": "2023-11",
+   "SPY": 456.4,
+   "SSO": 29.985,
+   "UPRO": 48.58,
+   "TMF": 51.5
+  },
+  {
+   "month": "2023-12",
+   "SPY": 475.31,
+   "SSO": 32.535,
+   "UPRO": 54.74,
+   "TMF": 64.58
+  },
+  {
+   "month": "2024-01",
+   "SPY": 482.88,
+   "SSO": 33.345,
+   "UPRO": 56.63,
+   "TMF": 59.26
+  },
+  {
+   "month": "2024-02",
+   "SPY": 508.08,
+   "SSO": 36.645,
+   "UPRO": 64.94,
+   "TMF": 54.29
+  },
+  {
+   "month": "2024-03",
+   "SPY": 523.07,
+   "SSO": 38.76,
+   "UPRO": 70.55,
+   "TMF": 54.5
+  },
+  {
+   "month": "2024-04",
+   "SPY": 501.98,
+   "SSO": 35.435,
+   "UPRO": 61.4,
+   "TMF": 43.94
+  },
+  {
+   "month": "2024-05",
+   "SPY": 527.37,
+   "SSO": 38.835,
+   "UPRO": 70.17,
+   "TMF": 47.11
+  },
+  {
+   "month": "2024-06",
+   "SPY": 544.22,
+   "SSO": 41.3,
+   "UPRO": 76.84,
+   "TMF": 48.5
+  },
+  {
+   "month": "2024-07",
+   "SPY": 550.81,
+   "SSO": 41.94,
+   "UPRO": 78.23,
+   "TMF": 53.06
+  },
+  {
+   "month": "2024-08",
+   "SPY": 563.68,
+   "SSO": 43.575,
+   "UPRO": 82.2,
+   "TMF": 55.57
+  },
+  {
+   "month": "2024-09",
+   "SPY": 573.76,
+   "SSO": 45.085,
+   "UPRO": 86.19,
+   "TMF": 57.76
+  },
+  {
+   "month": "2024-10",
+   "SPY": 568.64,
+   "SSO": 43.96,
+   "UPRO": 82.66,
+   "TMF": 48.03
+  },
+  {
+   "month": "2024-11",
+   "SPY": 602.55,
+   "SSO": 49.035,
+   "UPRO": 97.05,
+   "TMF": 49.79
+  },
+  {
+   "month": "2024-12",
+   "SPY": 586.08,
+   "SSO": 46.255,
+   "UPRO": 88.64,
+   "TMF": 39.97
+  },
+  {
+   "month": "2025-01",
+   "SPY": 601.82,
+   "SSO": 48.445,
+   "UPRO": 94.57,
+   "TMF": 39.9
+  },
+  {
+   "month": "2025-02",
+   "SPY": 594.18,
+   "SSO": 46.935,
+   "UPRO": 89.85,
+   "TMF": 46.58
+  },
+  {
+   "month": "2025-03",
+   "SPY": 559.39,
+   "SSO": 41.39,
+   "UPRO": 73.9,
+   "TMF": 44
+  },
+  {
+   "month": "2025-04",
+   "SPY": 554.54,
+   "SSO": 39.685,
+   "UPRO": 67.47,
+   "TMF": 41.6
+  },
+  {
+   "month": "2025-05",
+   "SPY": 589.39,
+   "SSO": 44.535,
+   "UPRO": 79.78,
+   "TMF": 36.94
+  },
+  {
+   "month": "2025-06",
+   "SPY": 617.85,
+   "SSO": 48.86,
+   "UPRO": 91.44,
+   "TMF": 39.24
+  },
+  {
+   "month": "2025-07",
+   "SPY": 632.08,
+   "SSO": 50.84,
+   "UPRO": 96.84,
+   "TMF": 37.42
+  },
+  {
+   "month": "2025-08",
+   "SPY": 645.05,
+   "SSO": 52.64,
+   "UPRO": 101.63,
+   "TMF": 36.93
+  },
+  {
+   "month": "2025-09",
+   "SPY": 666.18,
+   "SSO": 56.065,
+   "UPRO": 111.49,
+   "TMF": 40.18
+  },
+  {
+   "month": "2025-10",
+   "SPY": 682.06,
+   "SSO": 58.38,
+   "UPRO": 117.94,
+   "TMF": 41.41
+  },
+  {
+   "month": "2025-11",
+   "SPY": 683.39,
+   "SSO": 58.26,
+   "UPRO": 117.13,
+   "TMF": 41.3
+  },
+  {
+   "month": "2025-12",
+   "SPY": 681.92,
+   "SSO": 57.92,
+   "UPRO": 115.76,
+   "TMF": 37.32
+  },
+  {
+   "month": "2026-01",
+   "SPY": 691.97,
+   "SSO": 59.29,
+   "UPRO": 119.61,
+   "TMF": 36.93
+  },
+  {
+   "month": "2026-02",
+   "SPY": 685.99,
+   "SSO": 58.01,
+   "UPRO": 115.31,
+   "TMF": 41.77
+  },
+  {
+   "month": "2026-03",
+   "SPY": 650.34,
+   "SSO": 51.88,
+   "UPRO": 96.98,
+   "TMF": 36.06
+  },
+  {
+   "month": "2026-04",
+   "SPY": 718.66,
+   "SSO": 62.96,
+   "UPRO": 129.18,
+   "TMF": 34.82
+  },
+  {
+   "month": "2026-05",
+   "SPY": 756.48,
+   "SSO": 69.44,
+   "UPRO": 149.18,
+   "TMF": 34.94
+  },
+  {
+   "month": "2026-06",
+   "SPY": 746.77,
+   "SSO": 67.38,
+   "UPRO": 141.79,
+   "TMF": 35.55
+  },
+  {
+   "month": "2026-07",
+   "SPY": 747.03,
+   "SSO": 66.99,
+   "UPRO": 140.28,
+   "TMF": 30.59
+  },
+  {
+   "month": "2026-08",
+   "SPY": 767.05,
+   "SSO": 70.29,
+   "UPRO": 150.27,
+   "TMF": 30.93
+  },
+  {
+   "month": "2026-09",
+   "SPY": 762.63,
+   "SSO": 69.33,
+   "UPRO": 146.97,
+   "TMF": 25.68
+  },
+  {
+   "month": "2026-10",
+   "SPY": 755.72,
+   "SSO": 67.67,
+   "UPRO": 141.21,
+   "TMF": 29.85
+  },
+  {
+   "month": "2026-11",
+   "SPY": 732.92,
+   "SSO": 62.74,
+   "UPRO": 124.26,
+   "TMF": 29.47
+  },
+  {
+   "month": "2026-12",
+   "SPY": 728.7,
+   "SSO": 62.11,
+   "UPRO": 121.76,
+   "TMF": 28.21
+  }
+ ]
+}

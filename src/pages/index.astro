@@ -17,7 +17,15 @@ const articles = (await getCollection("articles"))
       new Date(a.data.publishedTime).getTime(),
   )
   .slice(0, 5);
-const sections = [...new Set(docs.map((d) => d.data.section))];
+const projectStats = new Map(
+  projects.map((p) => {
+    const own = docs.filter((d) => d.data.project === p.id);
+    return [
+      p.id,
+      { count: own.length, sections: new Set(own.map((d) => d.data.section)).size },
+    ];
+  }),
+);
 ---
 
 <BaseLayout title="美股投资 · 定投大盘 · 杠杆 ETF 与交易策略">
@@ -29,6 +37,9 @@ const sections = [...new Set(docs.map((d) => d.data.section))];
       </p>
       <div class="flex flex-wrap gap-3">
         <a href="/tqqq/" class="btn btn-primary">进入 TQQQ 知识库</a>
+        <a href="/upro/" class="btn btn-outline">进入 UPRO 知识库</a>
+        <a href="/soxl/" class="btn btn-outline">进入 SOXL 知识库</a>
+        <a href="/options/" class="btn btn-outline">进入期权知识库</a>
         <a href="/tqqq/tools/" class="btn btn-outline">历史走势与回测工具</a>
       </div>
     </section>
@@ -52,7 +63,8 @@ const sections = [...new Set(docs.map((d) => d.data.section))];
                 {p.data.description}
               </p>
               <p class="mt-3 text-sm text-base-content/70">
-                {docs.length} 篇文章 · {sections.length} 个分类 ·{" "}
+                {projectStats.get(p.id)?.count ?? 0} 篇文章 ·{" "}
+                {projectStats.get(p.id)?.sections ?? 0} 个分类 ·{" "}
                 {p.data.tickers.join(" / ")}
               </p>
             </a>
@@ -61,7 +73,7 @@ const sections = [...new Set(docs.map((d) => d.data.section))];
         <div class="rounded-xl border border-dashed border-base-300 p-5 text-base-content/70">
           <h3 class="mb-2 text-[18px] font-bold">后续专题（筹备中）</h3>
           <p class="text-[15px] leading-[1.75]">
-            定投大盘（QQQ / SPY）、其他杠杆 ETF（UPRO、SOXL 等）与再平衡策略，将按同样的标准逐个上线：原理、证据、风险、工具。
+            定投大盘（QQQ / SPY）等专题，将按同样的标准逐个上线：原理、证据、风险、工具。
           </p>
         </div>
       </div>
@@ -91,18 +103,21 @@ const sections = [...new Set(docs.map((d) => d.data.section))];
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {
           [
-            ["历史走势", "QQQ / QLD / TQQQ 自共同起点同基期对比"],
+            ["历史走势", "1x / 2x / 3x 自共同起点同基期对比（QQQ 系 / SPY 系 / 半导体系）"],
             ["策略回测", "买入持有、再平衡、趋势过滤、定投"],
             ["模拟器", "多路径随机模拟，看分布而非单条曲线"],
             ["压力测试", "先算能承受的回撤，再定仓位"],
           ].map(([name, desc]) => (
-            <a
-              href="/tqqq/tools/"
-              class="card-quiet p-4"
-            >
+            <div class="card-quiet p-4">
               <h3 class="text-[15px] font-semibold">{name}</h3>
               <p class="mt-1 text-[13.5px] leading-relaxed text-base-content/65">{desc}</p>
-            </a>
+              <p class="mt-2.5 flex gap-3 text-[13.5px] font-medium">
+                <a href="/tqqq/tools/" class="text-primary hover:underline">TQQQ 版</a>
+                <a href="/upro/tools/" class="text-primary hover:underline">UPRO 版</a>
+                <a href="/soxl/tools/" class="text-primary hover:underline">SOXL 版</a>
+                <a href="/options/tools/" class="text-primary hover:underline">期权损益图</a>
+              </p>
+            </div>
           ))
         }
       </div>

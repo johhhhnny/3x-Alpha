@@ -1,0 +1,16 @@
+---
+import KnowledgeBaseArticle from "@/components/knowledge-base/KnowledgeBaseArticle.astro";
+import { docSlug, getKnowledgeBaseDocs } from "@/lib/knowledge-base/docs";
+
+export async function getStaticPaths() {
+  const docs = await getKnowledgeBaseDocs("upro");
+  return docs.map((doc, i) => ({
+    params: { slug: docSlug(doc.id) },
+    props: { doc, docs, index: i },
+  }));
+}
+
+const { doc, docs, index } = Astro.props;
+---
+
+<KnowledgeBaseArticle project="upro" doc={doc} docs={docs} index={index} />

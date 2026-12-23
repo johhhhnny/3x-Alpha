@@ -1,0 +1,67 @@
+---
+title: "SOXX、SMH、USD 与 SOXL 对照"
+description: "四只半导体 ETF 看似同类，指数与倍数却各不相同：SOXX 与 SOXL 同源，SMH 更集中，USD 的标的指数根本不同。"
+project: "soxl"
+section: "基础概念"
+order: 3
+level: "基础"
+tickers: ["SOXX", "SMH", "USD", "SOXL"]
+publishedAt: 2026-12-23
+updatedAt: 2026-12-23
+reviewedAt: 2026-12-23
+references:
+  - title: "Direxion Daily Semiconductor Bull & Bear 3X ETFs 官方产品页"
+    url: "https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs"
+  - title: "iShares Semiconductor ETF（SOXX）官方产品页"
+    url: "https://www.ishares.com/us/products/239705/ishares-semiconductor-etf"
+  - title: "VanEck Semiconductor ETF（SMH）Fact Sheet"
+    url: "https://www.vaneck.com/us/en/investments/semiconductor-etf-smh-fact-sheet.pdf"
+  - title: "ProShares Ultra Semiconductors（USD）官方产品页"
+    url: "https://www.proshares.com/our-etfs/leveraged-and-inverse/usd"
+riskNote: "SOXL 是四者中唯一单日 3 倍且集中于单一行业的产品，板块下行时可能短期损失大部分价值；倍数越高，不代表长期收益越高。"
+---
+
+## 先分清两个维度：指数与倍数
+
+比较半导体 ETF，最容易犯的错误是只看倍数、不看指数。实际上每只产品都由两个维度定义：跟踪哪个指数，以及把指数放大几倍。四个主角的组合各不相同：
+
+| 产品 | 发行方 | 标的指数 | 倍数 | 费率（2026 年口径） |
+| --- | --- | --- | --- | --- |
+| SOXX | iShares（BlackRock） | NYSE Semiconductor Index | 1 倍 | 约 0.33% |
+| SMH | VanEck | MVIS US Listed Semiconductor 25 Index | 1 倍 | 约 0.35% |
+| USD | ProShares | Dow Jones U.S. Semiconductors Index | 单日 2 倍 | 约 0.94% |
+| SOXL | Direxion | NYSE Semiconductor Index | 单日 3 倍 | 净费率 0.75% |
+
+费率与规模都会随时间变化，上表为 2026 年 12 月前后各发行方官方披露口径，请以最新文件为准[1][2][3][4]。规模方面，截至 2026 年 12 月，SOXL 约为 140 亿至 180 亿美元量级[1]；USD 的规模则小一个数量级，约十几亿美元量级[4]。但规模主要影响交易便利，不改变产品本身的风险结构。
+
+## SOXX：与 SOXL 同源的 1 倍版本
+
+SOXX 是 iShares Semiconductor ETF，跟踪与 SOXL 完全相同的 NYSE Semiconductor Index，约 30 家美国上市最大半导体公司，修正市值加权[2]。因此 SOXX 是理解 SOXL 底层的最佳参照：SOXX 某天涨跌多少，SOXL 当天的目标大约就是它的 3 倍（费前）。
+
+两者的关系也最适合说明“倍数不是免费的”。本站用 Yahoo 月线实算（拆股调整、未含分红，2010 年 3 月至 2026 年 12 月，末点为 2026 年 12 月 22 日）：SOXX 期末约 25.61 倍、年化约 21.36%、波动率约 27.57%、月线最大回撤约 -41.23%；SOXL 期末约 53.88 倍、年化约 26.87%、波动率约 89.05%、月线最大回撤约 -86.97%。十六年多下来，SOXL 的期末倍数约为 SOXX 的两倍出头，而不是天真想象的“涨幅 × 3”，代价却是三倍以上的波动和接近九成的回撤（月线口径低估日线回撤；样本以半导体长牛为主，不可外推）。波动损耗的数学见[波动损耗](/tqqq/volatility-decay/)。
+
+## SMH：同为 1 倍，但更集中
+
+SMH 是 VanEck Semiconductor ETF，跟踪 MVIS US Listed Semiconductor 25 Index[3]。顾名思义，它只装 25 家公司，且筛选标准偏向半导体收入占比高的“纯正”半导体企业，权重向最大龙头倾斜的程度通常高于 SOXX。
+
+所以 SOXX 与 SMH 的差别不在倍数，而在篮子：SMH 更集中、龙头权重更高，涨跌往往比 SOXX 更“冲”一些；SOXX 相对多几家公司、权重上限约束更明显。两者都是 1 倍产品，多日持有仍大体贴近各自指数，不存在每日重置的复利偏离问题。把 SMH 当作 SOXL 的“1 倍版”并不准确——指数不同，成分与权重都不同。
+
+## USD：2 倍，但指数根本不同
+
+USD 是 ProShares Ultra Semiconductors，追求单日 2 倍表现——但请注意，它的标的是 Dow Jones U.S. Semiconductors Index，而不是 SOXL 与 SOXX 的 NYSE Semiconductor Index[4]。两个指数成分大面积重叠，却在选股范围、权重方法与调整规则上不同，因此 USD 与 SOXL 不是同一条赛道上的“2 倍与 3 倍”，而是两条相近但不重合的赛道。
+
+这个差别在实算中留下了醒目的痕迹。同样是 2010 年 3 月至 2026 年 12 月的月线口径，USD 期末约 117.95 倍、年化约 32.95%、波动率约 54.33%、月线最大回撤约 -73.50%——期末倍数甚至高于 3 倍的 SOXL。这不是因为 2 倍比 3 倍“更强”，而是指数构成不同、路径不同，再叠加波动损耗随倍数平方放大的效应：倍数越高，震荡中的损耗越重。历史路径不可复制，这个结果只能说明“指数与路径决定成败”，不能推出任何一只产品未来会胜出。
+
+USD 的费率约为 0.94%（毛费率与净费率相同，ProShares 官方 2026 年口径）[4]，高于 SOXL 的净费率 0.75%[1]。但杠杆 ETF 的真实成本还包括互换融资成本，不在费率之内，单看费率高低并不能判断总成本，细节见[费率与融资成本](/soxl/fees/)。
+
+## 怎么选：一个教育性的框架
+
+本站不推荐任何产品，只提供思考框架。第一，先问期限：1 倍产品（SOXX、SMH）的设计目标是贴近指数，适合用“持有行业”的逻辑理解；2 倍与 3 倍产品（USD、SOXL）的目标只有单日，持有越久，路径依赖越强，见[每日重置入门](/tqqq/daily-reset-intro/)。
+
+第二，再问集中度：同样看多半导体，SMH 的篮子比 SOXX 更集中；同样用杠杆，USD 与 SOXL 的指数不同，不能简单按倍数排序。
+
+第三，最后看自己能承受的回撤：历史口径下，SOXX 月线最大回撤约 -41%，USD 约 -74%，SOXL 约 -87%（日线约 -91%）。选倍数之前，先确认账户与心理能否承受对应的回撤量级——这往往比预期收益更重要。
+
+## 小结
+
+SOXX 与 SOXL 同指数、不同倍数；SMH 是更集中的 1 倍篮子；USD 是 2 倍，但标的指数与 SOXL 不同。四者放在一起看，结论不是“倍数越大越好”，而是：指数决定方向与波动底盘，倍数决定放大与损耗的程度，两者必须分开评估。下一篇把行业杠杆与宽基指数杠杆正面对比。
