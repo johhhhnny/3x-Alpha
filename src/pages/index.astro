@@ -1,0 +1,127 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/base.astro";
+import { SITE } from "@/lib/config";
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const docs = (await getCollection("docs")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const articles = (await getCollection("articles"))
+  .filter((a) => !a.data.isDraft)
+  .sort(
+    (a, b) =>
+      new Date(b.data.publishedTime).getTime() -
+      new Date(a.data.publishedTime).getTime(),
+  )
+  .slice(0, 5);
+const sections = [...new Set(docs.map((d) => d.data.section))];
+---
+
+<BaseLayout title="美股投资 · 定投大盘 · 杠杆 ETF 与交易策略">
+  <div class="mx-auto max-w-6xl space-y-12 px-4 py-12">
+    <section class="max-w-3xl space-y-4">
+      <h1 class="text-[34px] font-bold tracking-tight">{SITE.title}</h1>
+      <p class="text-[17px] leading-[1.8] text-base-content/85">
+        面向进阶投资者的中文财经内容空间，深度探讨杠杆 ETF、期权策略与市场洞察。我们相信：风险并非源于工具本身，而是源于使用者的无知——所以先讲原理，再讲证据，最后才谈策略；不做收益承诺。
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="/tqqq/" class="btn btn-primary">进入 TQQQ 知识库</a>
+        <a href="/tqqq/tools/" class="btn btn-outline">历史走势与回测工具</a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="mb-4 text-[22px] font-bold">专题</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          projects.map((p) => (
+            <a
+              href={`/${p.id}/`}
+              class="card-quiet p-5"
+            >
+              <div class="mb-2 flex items-center gap-2">
+                <h3 class="text-[18px] font-bold">{p.data.name}</h3>
+                <span class="badge badge-primary badge-sm">
+                  {p.data.status === "active" ? "进行中" : p.data.status}
+                </span>
+              </div>
+              <p class="text-[15px] leading-[1.75] text-base-content/80">
+                {p.data.description}
+              </p>
+              <p class="mt-3 text-sm text-base-content/70">
+                {docs.length} 篇文章 · {sections.length} 个分类 ·{" "}
+                {p.data.tickers.join(" / ")}
+              </p>
+            </a>
+          ))
+        }
+        <div class="rounded-xl border border-dashed border-base-300 p-5 text-base-content/70">
+          <h3 class="mb-2 text-[18px] font-bold">后续专题（筹备中）</h3>
+          <p class="text-[15px] leading-[1.75]">
+            定投大盘（QQQ / SPY）、其他杠杆 ETF（UPRO、SOXL 等）与再平衡策略，将按同样的标准逐个上线：原理、证据、风险、工具。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="mb-4 text-[22px] font-bold">栏目</h2>
+      <div class="flex flex-wrap gap-2.5">
+        {
+          [
+            ["定投大盘", "/categories/dca/"],
+            ["杠杆 ETF", "/categories/leveraged-etf/"],
+            ["交易策略", "/categories/strategies/"],
+            ["期权策略", "/categories/options/"],
+            ["风险管理", "/categories/risk/"],
+            ["价值投资", "/categories/value/"],
+            ["财富智慧", "/categories/wisdom/"],
+          ].map(([name, href]) => (
+            <a href={href} class="rounded-full border border-base-300 px-4 py-1.5 text-[14.5px] transition-colors hover:border-primary hover:text-primary">{name}</a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2 class="mb-4 text-[22px] font-bold">工具</h2>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          [
+            ["历史走势", "QQQ / QLD / TQQQ 自共同起点同基期对比"],
+            ["策略回测", "买入持有、再平衡、趋势过滤、定投"],
+            ["模拟器", "多路径随机模拟，看分布而非单条曲线"],
+            ["压力测试", "先算能承受的回撤，再定仓位"],
+          ].map(([name, desc]) => (
+            <a
+              href="/tqqq/tools/"
+              class="card-quiet p-4"
+            >
+              <h3 class="text-[15px] font-semibold">{name}</h3>
+              <p class="mt-1 text-[13.5px] leading-relaxed text-base-content/65">{desc}</p>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2 class="mb-4 text-[22px] font-bold">最新文章</h2>
+      <ul class="divide-y divide-base-300">
+        {
+          articles.map((a) => (
+            <li class="py-3">
+              <a href={`/articles/${a.id}/`} class="text-[16px] font-semibold transition-colors hover:text-primary">
+                {a.data.title}
+              </a>
+              <p class="mt-0.5 text-sm leading-relaxed text-base-content/65">{a.data.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

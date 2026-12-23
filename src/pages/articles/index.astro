@@ -1,0 +1,42 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/base.astro";
+
+const articles = (await getCollection("articles"))
+  .filter((a) => !a.data.isDraft)
+  .sort(
+    (a, b) =>
+      new Date(b.data.publishedTime).getTime() -
+      new Date(a.data.publishedTime).getTime(),
+  );
+const categories = await getCollection("categories");
+const catTitle = (id: string) =>
+  categories.find((c) => c.id === id)?.data.title ?? id;
+---
+
+<BaseLayout title="文章" description="3x-alpha 的文章：美股投资、定投大盘、杠杆 ETF 与交易策略。">
+  <div class="mx-auto max-w-[860px] px-4 py-10">
+    <h1 class="text-[32px] font-bold tracking-tight">文章</h1>
+    <div class="mt-4 flex flex-wrap gap-2.5">
+      {categories.map((c) => (
+        <a href={`/categories/${c.id}/`} class="rounded-full border border-base-300 px-3.5 py-1 text-[13.5px] transition-colors hover:border-primary hover:text-primary">{c.data.title}</a>
+      ))}
+    </div>
+    <ul class="mt-6 divide-y divide-base-300">
+      {
+        articles.map((a) => (
+          <li class="py-4">
+            <p class="text-[13px] text-base-content/70">
+              {a.data.category.map((c) => catTitle(c.id)).join("、")} ·{" "}
+              {new Date(a.data.publishedTime).toISOString().slice(0, 10)}
+            </p>
+            <a href={`/articles/${a.id}/`} class="mt-1 block text-[18px] font-semibold transition-colors hover:text-primary">
+              {a.data.title}
+            </a>
+            <p class="mt-1 text-[15px] leading-relaxed text-base-content/70">{a.data.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

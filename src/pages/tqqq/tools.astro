@@ -1,0 +1,27 @@
+---
+import BaseLayout from "@/layouts/base.astro";
+import PriceCard from "@/components/tools/PriceCard.tsx";
+import ToolsPanel from "@/components/tools/ToolsPanel.tsx";
+---
+
+<BaseLayout
+  title="TQQQ 工具：历史走势、回测、模拟器与压力测试"
+  description="QQQ/QLD/TQQQ 历史走势、策略回测、多路径模拟与压力测试，附完整口径披露。"
+>
+  <div class="mx-auto max-w-6xl space-y-6 px-4 py-10">
+    <section class="space-y-3">
+      <h1 class="text-[32px] font-bold tracking-tight">工具</h1>
+      <div role="alert" class="risk-note max-w-3xl">
+        <span>
+          历史与回测数据自 2010 年起、样本以牛市为主，不含 2000/2008
+          熊市；月线、未含股息税费滑点。工具用于理解原理与风险，不是收益预测。
+        </span>
+      </div>
+    </section>
+    <PriceCard client:load />
+    <ToolsPanel client:load />
+    <p class="text-sm text-base-content/70">
+      数据来源与更新方式见仓库 README；历史月线为拆股调整收盘价，未含股息。
+    </p>
+  </div>
+</BaseLayout>

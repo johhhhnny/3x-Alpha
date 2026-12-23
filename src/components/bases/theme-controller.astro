@@ -1,0 +1,48 @@
+---
+import Moon from "@/assets/svgs/moon.astro";
+import Sun from "@/assets/svgs/sun.astro";
+---
+
+<label class="btn btn-ghost btn-circle swap swap-rotate" for="theme-controller">
+  <input
+    type="checkbox"
+    class="theme-controller"
+    value="dark"
+    name="theme-controller"
+    id="theme-controller"
+  />
+
+  <Sun />
+  <Moon />
+
+  <span class="sr-only">Toggle theme</span>
+</label>
+
+<script is:inline>
+  function syncThemeController() {
+    const theme = document.documentElement.dataset.theme || "light";
+    const themeController = document.querySelector(".theme-controller");
+
+    if (themeController) {
+      themeController.checked = theme === "dark";
+    }
+  }
+
+  function handleThemeToggle(event) {
+    const isDark = event.target.checked;
+    const newTheme = isDark ? "dark" : "light";
+    localStorage.setItem("astro-theme", newTheme);
+    document.documentElement.setAttribute("data-theme", newTheme);
+  }
+
+  function initializeThemeController() {
+    syncThemeController();
+    const themeController = document.querySelector(".theme-controller");
+    themeController?.addEventListener("change", handleThemeToggle, {
+      once: true,
+    });
+  }
+
+  document.addEventListener("astro:page-load", initializeThemeController);
+  initializeThemeController();
+</script>

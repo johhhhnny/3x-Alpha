@@ -1,0 +1,82 @@
+---
+import BaseLayout from "@/layouts/base.astro";
+import "@pagefind/default-ui/css/ui.css";
+---
+
+<BaseLayout noindex title="搜索" description="搜索 3x-alpha 的文章与知识库。">
+  <div class="mx-auto max-w-[820px] px-4 py-10">
+    <h1 class="mb-5 text-[32px] font-bold tracking-tight">搜索</h1>
+    <div id="search"></div>
+    <script>
+      import "@/scripts/pagefind-client.ts";
+    </script>
+  </div>
+</BaseLayout>
+
+<style is:inline>
+  :root {
+    --pagefind-ui-scale: 0.95;
+    --pagefind-ui-primary: var(--color-primary);
+    --pagefind-ui-text: var(--color-base-content);
+    --pagefind-ui-background: var(--color-base-100);
+    --pagefind-ui-border: var(--color-base-300);
+    --pagefind-ui-tag: var(--color-base-200);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 10px;
+    --pagefind-ui-image-border-radius: 8px;
+    --pagefind-ui-image-box-ratio: 3 / 2;
+    --pagefind-ui-font: var(--font-sans);
+  }
+</style>
+
+<style is:global>
+  .pagefind-ui__result {
+    padding: 1rem 1.1rem;
+    margin-bottom: 0.75rem;
+    border-bottom: none;
+    border-radius: 12px;
+    border: 1px solid var(--color-base-300);
+    background-color: var(--color-base-100);
+    transition: border-color 0.15s ease;
+  }
+  .pagefind-ui__result:hover {
+    border-color: color-mix(
+      in oklab,
+      var(--color-primary) 45%,
+      var(--color-base-300)
+    );
+  }
+  .pagefind-ui__search-input {
+    border: 1px solid var(--color-base-300);
+    border-radius: 10px;
+    background: var(--color-base-100);
+    color: var(--color-base-content);
+    padding: 0.7rem 1rem;
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .pagefind-ui__search-input:focus {
+    border-color: var(--color-primary);
+    outline: 2px solid
+      color-mix(in oklab, var(--color-primary) 30%, transparent);
+    outline-offset: 1px;
+  }
+  .pagefind-ui__result-title {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .pagefind-ui__result-excerpt {
+    margin-top: 0.35rem;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: color-mix(in oklab, var(--color-base-content) 75%, transparent);
+  }
+  .pagefind-ui__message {
+    font-size: 14px;
+    color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
+  }
+  .pagefind-ui__results {
+    margin-top: 1.25rem;
+  }
+</style>

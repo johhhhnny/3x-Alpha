@@ -1,0 +1,11 @@
+{
+  "name": "TQQQ 知识库",
+  "description": "从单日 3 倍的原理、成本与波动损耗，到历史证据、策略与仓位管理，系统理解 TQQQ。",
+  "status": "active",
+  "order": 1,
+  "tickers": [
+    "TQQQ",
+    "QLD",
+    "QQQ"
+  ]
+}

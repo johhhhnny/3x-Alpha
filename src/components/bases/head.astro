@@ -1,0 +1,105 @@
+---
+import "@/styles/global.css";
+import { SITE } from "@/lib/config";
+import type { Meta } from "@/lib/types";
+
+type Props = { meta: Meta };
+const { meta } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(meta.ogImage ?? "/og.png", Astro.site).href;
+const metaTitle = meta.metaTitle ?? meta.title;
+const jsonLd =
+  meta.type === "article"
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: metaTitle,
+        description: meta.description,
+        url: canonicalURL,
+        image: ogImage,
+        inLanguage: "zh-CN",
+        author: { "@type": "Organization", name: SITE.author },
+        publisher: { "@type": "Organization", name: SITE.title },
+        ...(meta.publishedTime
+          ? { datePublished: new Date(meta.publishedTime).toISOString() }
+          : {}),
+        ...(meta.lastModified
+          ? { dateModified: new Date(meta.lastModified).toISOString() }
+          : {}),
+      }
+    : {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: SITE.title,
+        description: SITE.description,
+        url: new URL("/", Astro.site).href,
+        inLanguage: "zh-CN",
+      };
+---
+
+<head>
+  <script is:inline>
+    try {
+      var t = localStorage.getItem("astro-theme");
+      document.documentElement.setAttribute(
+        "data-theme",
+        t === "dark" ? "dark" : "light",
+      );
+    } catch (e) {}
+  </script>
+  <meta charset={SITE.charset} />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="author" content={SITE.author} />
+  {meta.noindex && <meta name="robots" content="noindex, follow" />}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="3x-alpha" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link
+    rel="alternate"
+    type="application/rss+xml"
+    title={SITE.title}
+    href={new URL("rss.xml", Astro.site)}
+  />
+  <link rel="canonical" href={canonicalURL} />
+  <title>{meta.title}</title>
+  <meta name="title" content={metaTitle} />
+  <meta name="description" content={meta.description} />
+  <meta property="og:type" content={meta.type ?? "website"} />
+  <meta property="og:site_name" content={SITE.title} />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:title" content={metaTitle} />
+  <meta property="og:description" content={meta.description} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:alt" content={meta.ogImageAlt ?? SITE.title} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content={canonicalURL} />
+  <meta name="twitter:title" content={metaTitle} />
+  <meta name="twitter:description" content={meta.description} />
+  <meta name="twitter:image" content={ogImage} />
+  {
+    meta.publishedTime && (
+      <meta
+        property="article:published_time"
+        content={new Date(meta.publishedTime).toISOString()}
+      />
+    )
+  }
+  {
+    meta.lastModified && (
+      <meta
+        property="article:modified_time"
+        content={new Date(meta.lastModified).toISOString()}
+      />
+    )
+  }
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</head>

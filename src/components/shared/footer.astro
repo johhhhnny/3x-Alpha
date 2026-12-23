@@ -1,0 +1,34 @@
+---
+import { OTHER_LINKS, SITE } from "@/lib/config";
+---
+
+<footer class="border-t border-base-300/80 bg-base-200/50">
+  <div class="mx-auto max-w-6xl space-y-3 px-4 py-8 text-sm">
+    <div class="flex items-center gap-2.5">
+      <img src="/brand/logo.svg" alt="" class="size-7 rounded-md" />
+      <div class="leading-snug">
+        <strong class="text-[15px]">{SITE.title}</strong>
+        <p class="text-[13px] text-base-content/70">{SITE.description}</p>
+      </div>
+    </div>
+    <nav class="flex flex-wrap gap-x-4 gap-y-1.5 text-[13.5px]">
+      {
+        OTHER_LINKS.map((link) => (
+          <a
+            href={link.href}
+            class="text-base-content/70 transition-colors hover:text-primary"
+          >
+            {link.text}
+          </a>
+        ))
+      }
+    </nav>
+    <p class="max-w-3xl text-xs leading-relaxed text-base-content/70">
+      本站内容为教育与研究用途，不构成投资、税务或法律建议。杠杆 ETF
+      追求单日目标倍数，长期持有可能因波动衰减、费用与融资成本显著偏离指数倍数，甚至大幅亏损。历史与回测数据不预示未来表现。投资前请阅读基金招股说明书，并根据自身情况独立判断。
+    </p>
+    <p class="text-xs text-base-content/70">
+      © {new Date().getFullYear()} {SITE.title}
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,20 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/base.astro";
+const categories = await getCollection("categories");
+const articles = (await getCollection("articles")).filter((a) => !a.data.isDraft);
+const count = (id: string) => articles.filter((a) => a.data.category.some((c) => c.id === id)).length;
+---
+<BaseLayout title="栏目" description="3x-alpha 的栏目：定投大盘、杠杆 ETF、交易策略、期权策略、风险管理、价值投资与财富智慧。">
+  <div class="mx-auto max-w-[860px] px-4 py-10">
+    <h1 class="text-[32px] font-bold tracking-tight">栏目</h1>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {categories.map((c) => (
+        <a href={`/categories/${c.id}/`} class="card-quiet p-5">
+          <h2 class="text-[18px] font-bold">{c.data.title}</h2>
+          <p class="mt-1 text-sm text-base-content/70">{count(c.id)} 篇文章</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

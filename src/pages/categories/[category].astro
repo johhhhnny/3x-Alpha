@@ -1,0 +1,41 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/base.astro";
+
+export async function getStaticPaths() {
+  const categories = await getCollection("categories");
+  return categories.map((c) => ({ params: { category: c.id }, props: { category: c } }));
+}
+const { category } = Astro.props;
+const articles = (await getCollection("articles"))
+  .filter((a) => !a.data.isDraft && a.data.category.some((c) => c.id === category.id))
+  .sort((a, b) => new Date(b.data.publishedTime).getTime() - new Date(a.data.publishedTime).getTime());
+const intros: Record<string, string> = {
+  dca: "定投大盘：为什么定投、标的怎么选（SPY/VOO、QQQ、VTI）、节奏与金额，以及给大盘加一点杠杆的回测与代价。定投解决的是行为问题，不是收益最大化；本栏目为教育用途，不构成投资建议。",
+  options: "从期权基础到备兑开仓（Covered Call）、现金担保卖沽（Cash-Secured Put）与车轮策略：先讲原理与收益结构，再谈风险管理。期权不适合所有投资者，本栏目为教育用途，不构成投资建议。",
+  wisdom: "关于财富、时间与认知的长期主义思考。杠杆放大的是结果，认知决定方向。",
+  value: "价值投资：价格与价值、安全边际、护城河、能力圈与估值框架。本站讲进攻的工具，这一栏讲保守的估值纪律——杠杆放大结果，估值决定你站在哪一边。这里不荐股、不给目标价，只谈框架与心智；教育用途，不构成投资建议。",
+  "leveraged-etf": "杠杆 ETF：不止 TQQQ——家族图谱、2倍与3倍的选择数学、反向产品为什么不能长期持有。TQQQ 本身的机制与风险见本站知识库，本栏目做横向扩展；杠杆产品不适合所有投资者，教育用途，不构成投资建议。",
+  strategies: "交易策略：趋势过滤、再平衡、分档加仓——把想法写成可执行、可复盘的规则，并诚实标注回测的口径与局限。回测好看不等于未来有效；教育用途，不构成投资建议。",
+  risk: "风险管理：仓位、回撤、止损与再入场。先决定亏多少，再决定赚多少——杠杆放大结果之前，先确保自己不会被市场请出局。教育用途，不构成投资建议。",
+};
+---
+<BaseLayout title={category.data.title} description={intros[category.id] ?? `${category.data.title}栏目文章。`}>
+  <div class="mx-auto max-w-[860px] px-4 py-10">
+    <h1 class="text-[32px] font-bold tracking-tight">{category.data.title}</h1>
+    {intros[category.id] && <p class="mt-3 text-[15.5px] leading-[1.8] text-base-content/75">{intros[category.id]}</p>}
+    {articles.length === 0 ? (
+      <p class="mt-8 rounded-xl border border-dashed border-base-300 p-5 text-[15px] leading-[1.75] text-base-content/70">本栏目暂无文章，正在筹备中。可以先看 <a class="text-primary hover:underline" href="/tqqq/">TQQQ 知识库</a> 或 <a class="text-primary hover:underline" href="/articles/">全部文章</a>。</p>
+    ) : (
+      <ul class="mt-6 divide-y divide-base-300">
+        {articles.map((a) => (
+          <li class="py-4">
+            <p class="text-[13px] text-base-content/70">{new Date(a.data.publishedTime).toISOString().slice(0, 10)}</p>
+            <a href={`/articles/${a.id}/`} class="mt-1 block text-[18px] font-semibold transition-colors hover:text-primary">{a.data.title}</a>
+            <p class="mt-1 text-[15px] leading-relaxed text-base-content/70">{a.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</BaseLayout>

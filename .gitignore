@@ -1,0 +1,73 @@
+# ========================
+# 依赖目录 (Dependencies)
+# ========================
+node_modules/
+.pnpm-store/
+
+# ========================
+# 构建与生成产物 (Build Outputs)
+# ========================
+dist/
+.astro/
+
+# ========================
+# 环境变量 (Environment Files)
+# ========================
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+
+# ========================
+# 日志文件 (Logs)
+# ========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ========================
+# 编辑器与 IDE 配置 (Editor / IDE)
+# ========================
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.vscode/
+
+# 允许保留 VS Code 共享配置，但忽略个人临时状态
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ========================
+# 操作系统生成文件 (OS Files)
+# ========================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.VolumeIcon.icns
+.fseventsd
+
+# Cloudflare 本地状态与密钥
+.wrangler/
+.dev.vars*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini

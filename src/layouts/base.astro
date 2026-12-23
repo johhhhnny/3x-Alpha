@@ -1,0 +1,36 @@
+---
+import { SITE } from "@/lib/config";
+import Head from "@/components/bases/head.astro";
+import Header from "@/components/shared/header.astro";
+import Footer from "@/components/shared/footer.astro";
+import type { Meta } from "@/lib/types";
+
+type Props = {
+  title?: string;
+  description?: string;
+  meta?: Meta;
+  noindex?: boolean;
+};
+
+const { title, description, meta, noindex } = Astro.props;
+const pageMeta: Meta = meta ?? {
+  title: title ? `${title} - ${SITE.title}` : SITE.title,
+  metaTitle: title ?? SITE.title,
+  description: description ?? SITE.description,
+  type: "website",
+  noindex,
+};
+---
+
+<!doctype html>
+<html lang={SITE.locale} dir={SITE.dir} data-theme="light">
+  <Head meta={pageMeta} />
+  <body class="flex min-h-screen flex-col">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-base-100 focus:px-4 focus:py-2">跳到正文</a>
+    <Header />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

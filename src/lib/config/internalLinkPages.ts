@@ -1,0 +1,8 @@
+export const internalLinkPages = [
+  { key: "home", label: "首页", path: "/" },
+  { key: "tqqq", label: "TQQQ 知识库", path: "/tqqq/" },
+  { key: "articles", label: "文章列表", path: "/articles/" },
+  { key: "search", label: "搜索", path: "/search/" },
+  { key: "about", label: "关于本站", path: "/about/" },
+  { key: "disclaimer", label: "免责声明", path: "/disclaimer/" },
+] as const;
