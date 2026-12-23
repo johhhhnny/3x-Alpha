@@ -13,7 +13,7 @@ type Props = {
 };
 
 const { title, description, meta, noindex } = Astro.props;
-const pageMeta: Meta = meta ?? {
+const pageMeta: Meta = meta ? { ...meta, noindex: noindex ?? meta.noindex } : {
   title: title ? `${title} - ${SITE.title}` : SITE.title,
   metaTitle: title ?? SITE.title,
   description: description ?? SITE.description,

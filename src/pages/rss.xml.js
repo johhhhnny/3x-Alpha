@@ -1,9 +1,10 @@
 import rss from "@astrojs/rss";
+import { isPublished } from "../lib/utils/published";
 import { getCollection } from "astro:content";
 import { SITE } from "../lib/config";
 
 export async function GET(context) {
-  const articles = (await getCollection("articles")).filter((a) => !a.data.isDraft);
+  const articles = (await getCollection("articles")).filter(isPublished);
   const docs = await getCollection("docs");
   const items = [
     ...articles.map((a) => ({

@@ -1,9 +1,12 @@
 ---
 import { getCollection } from "astro:content";
+import { isPublished } from "@/lib/utils/published";
 import BaseLayout from "@/layouts/base.astro";
+import CategoryBar from "@/components/shared/CategoryBar.astro";
+import CoverThumb from "@/components/shared/CoverThumb.astro";
 
 const articles = (await getCollection("articles"))
-  .filter((a) => !a.data.isDraft)
+  .filter(isPublished)
   .sort(
     (a, b) =>
       new Date(b.data.publishedTime).getTime() -
@@ -14,18 +17,16 @@ const catTitle = (id: string) =>
   categories.find((c) => c.id === id)?.data.title ?? id;
 ---
 
-<BaseLayout title="文章" description="3x-alpha 的文章：美股投资、定投大盘、杠杆 ETF 与交易策略。">
-  <div class="mx-auto max-w-[860px] px-4 py-10">
+<BaseLayout title="文章" description="3x-Alpha 的文章：美股投资、定投大盘、杠杆 ETF 与交易策略。">
+  <CategoryBar />
+  <div class="mx-auto max-w-[1152px] px-4 py-10">
+    <div class="max-w-[800px]">
     <h1 class="text-[32px] font-bold tracking-tight">文章</h1>
-    <div class="mt-4 flex flex-wrap gap-2.5">
-      {categories.map((c) => (
-        <a href={`/categories/${c.id}/`} class="rounded-full border border-base-300 px-3.5 py-1 text-[13.5px] transition-colors hover:border-primary hover:text-primary">{c.data.title}</a>
-      ))}
-    </div>
     <ul class="mt-6 divide-y divide-base-300">
       {
         articles.map((a) => (
-          <li class="py-4">
+          <li class="flex gap-4 py-4">
+            <div class="min-w-0 flex-1">
             <p class="text-[13px] text-base-content/70">
               {a.data.category.map((c) => catTitle(c.id)).join("、")} ·{" "}
               {new Date(a.data.publishedTime).toISOString().slice(0, 10)}
@@ -34,9 +35,12 @@ const catTitle = (id: string) =>
               {a.data.title}
             </a>
             <p class="mt-1 text-[15px] leading-relaxed text-base-content/70">{a.data.description}</p>
+            </div>
+            <CoverThumb article={a} />
           </li>
         ))
       }
     </ul>
+    </div>
   </div>
 </BaseLayout>

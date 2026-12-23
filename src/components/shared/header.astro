@@ -6,7 +6,9 @@ const path = Astro.url.pathname;
 <header
   class="sticky top-0 z-40 border-b border-base-300/80 bg-base-100/85 backdrop-blur-md"
 >
-  <div class="mx-auto flex h-14 max-w-6xl items-center gap-1 px-4 sm:gap-2">
+  <div
+    class="relative mx-auto flex h-14 max-w-[1152px] items-center gap-1 px-4 sm:gap-2"
+  >
     <a
       href="/"
       class="mr-2 flex shrink-0 items-center gap-2 text-[17px] font-bold tracking-tight"
@@ -15,7 +17,7 @@ const path = Astro.url.pathname;
       <span>{SITE.title}</span>
     </a>
     <nav
-      class="flex items-center gap-0.5 overflow-x-auto text-[15px] whitespace-nowrap"
+      class="flex items-center gap-0.5 overflow-x-auto text-[15px] whitespace-nowrap md:absolute md:left-1/2 md:-translate-x-1/2 md:overflow-visible"
       aria-label="主导航"
     >
       {
@@ -38,10 +40,35 @@ const path = Astro.url.pathname;
         })
       }
     </nav>
+    <a
+      href="/search/"
+      aria-label="搜索"
+      title="搜索"
+      aria-current={path.startsWith("/search/") ? "page" : undefined}
+      class:list={[
+        "ml-auto flex size-9 shrink-0 items-center justify-center rounded-md border transition-colors",
+        path.startsWith("/search/")
+          ? "border-primary/40 bg-primary/10 text-primary"
+          : "border-base-300 text-base-content/70 hover:bg-base-200 hover:text-base-content",
+      ]}
+    >
+      <svg
+        class="size-[18px]"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.8-3.8"></path>
+      </svg>
+    </a>
     <button
       id="theme-toggle"
       type="button"
-      class="ml-auto flex size-8 shrink-0 items-center justify-center rounded-md border border-base-300 text-base-content/70 transition-colors hover:bg-base-200 hover:text-base-content"
+      class="flex size-9 shrink-0 items-center justify-center rounded-md border border-base-300 text-base-content/70 transition-colors hover:bg-base-200 hover:text-base-content"
       aria-label="切换深浅色主题"
       title="切换深浅色主题"
     >

@@ -1,4 +1,4 @@
-# 3x-alpha
+# 3x-Alpha
 
 美股投资、定投大盘、杠杆 ETF 及其交易策略的中文静态站点。首个专题是 TQQQ 知识库（32 篇 + 历史走势 / 策略回测 / 模拟器 / 压力测试），另有七个栏目共 21 篇文章（定投大盘、杠杆 ETF、交易策略、风险管理、期权策略、价值投资、财富智慧/Naval 系列 5 篇），全站 76 页。
 
@@ -18,6 +18,25 @@ npx wrangler dev   # 以 Workers 形态本地运行（含 /api/quote）
 
 包管理器统一用 npm（`package-lock.json`）。
 
+## 本地后台（Keystatic）
+
+`npm run dev` 后打开 http://localhost:4321/keystatic ，可用表单编辑栏目文章、四个知识库（TQQQ/UPRO/SOXL/期权）以及分类/标签/作者/项目/页面文案。配置在根目录 `keystatic.config.ts`，storage 为 local：保存直接写回本仓库的 MDX/JSON 文件，不接 GitHub 云端。
+
+- **仅本地可用**：后台集成只在 `astro dev` 时注册（见 `astro.config.mjs` 的 `isDev`），`npm run build` 的产物不含 `/keystatic` 路由或其 API，部署到 Cloudflare 后线上没有后台。
+- **发文流程**：后台新建/编辑 → 保存（写本地文件）→ `git diff` 检查 → `npm run build` 验证 → 手动 `git add` / `commit` / `push`。后台不会自动提交。
+- 新文章的 slug（目录名）请用英文小写加连字符，如 `dca-which-etf`；标题填中文即可。
+- 保存已有文章时可能出现纯格式 diff（正文首行空行、`[1]` 写成 `\[1]`、表格列宽对齐、补 `isDraft: false`、发布时间写成无时区格式），不影响渲染与引用上标；介意的话保存后用 `git diff` 确认。
+- `@keystatic/astro` 固定在 5.x：6.x 依赖 Astro 6 的 `astro:env/server`，与当前 Astro 5 不兼容，升级 Astro 前不要升它。
+
+## 定时发布
+
+栏目文章按 `publishedTime`（带时区 ISO，如 `2026-12-24T08:00:00+08:00`）定时发布：
+
+- 首发（2026-12-23）：全部知识库 + 8 篇栏目入门文；其余 18 篇每天 2 篇（北京时间 08:00 / 20:00），2026-12-24 至 2027-01-01 排完。
+- 发布时间未到的文章，生产构建时不出现在首页最新、文章列表、栏目页、RSS、搜索索引与 sitemap；文章页本身仍生成但带 `noindex`（软隐藏，保证系列内链不断，直接访问 URL 可见）。
+- 本地 `npm run dev` 全部可见，方便预览排期中的文章；Keystatic 后台可编辑全部文章，改 `publishedTime` 即可调整排期。
+- **静态站需在发布时间后重新构建才会上线**：部署后请配置每日定时重建（二选一）：① Cloudflare Workers Builds 的 Cron 触发器 / Deploy Hook + 外部定时调用；② GitHub Actions `schedule` cron 每日构建部署。建议北京时间每天 08:05 与 20:05 各一次，覆盖两个发布时间点。
+
 ## 内容结构
 
 ```
@@ -35,6 +54,8 @@ scripts/update-prices*.mjs  历史数据更新脚本（lib/market-data.mjs 为�
 ```
 
 新增知识库文章：在 `src/content/docs/tqqq/` 加一个 MDX，frontmatter 字段参照现有文章（`order` 决定目录顺序，正文用 `[n]` 标注行内引用，参考文献写在 frontmatter，页面自动渲染文末列表）。
+
+图片规范：封面与内容图默认 WebP（封面 1600×900、单张 <300KB，放在 `src/assets/images/articles/<slug>/cover.webp`）；例外仅 og.png（社交分享兼容）与 favicon/apple-touch/manifest 图标（平台要求 PNG/SVG）保留原格式。
 
 ## 数据
 

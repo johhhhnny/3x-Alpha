@@ -1,0 +1,40 @@
+---
+type Props = { current?: string };
+const { current } = Astro.props;
+const categories = [
+  ["定投大盘", "dca"],
+  ["杠杆 ETF", "leveraged-etf"],
+  ["交易策略", "strategies"],
+  ["期权策略", "options"],
+  ["风险管理", "risk"],
+  ["价值投资", "value"],
+  ["财富智慧", "wisdom"],
+] as const;
+---
+
+<div class="border-b border-base-300/60 bg-base-200/40">
+  <nav
+    class="mx-auto flex max-w-[1152px] items-center gap-1 overflow-x-auto px-4 py-2 whitespace-nowrap md:justify-center"
+    aria-label="栏目导航"
+  >
+    {
+      categories.map(([name, id]) => {
+        const active = current === id;
+        return (
+          <a
+            href={`/categories/${id}/`}
+            aria-current={active ? "page" : undefined}
+            class:list={[
+              "shrink-0 rounded-full px-3 py-1.5 text-[14.5px] transition-colors",
+              active
+                ? "bg-primary/10 font-semibold text-primary"
+                : "text-base-content/75 hover:bg-base-200 hover:text-base-content",
+            ]}
+          >
+            {name}
+          </a>
+        );
+      })
+    }
+  </nav>
+</div>

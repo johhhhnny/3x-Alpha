@@ -1,0 +1,14 @@
+---
+import { Image } from "astro:assets";
+const { article, class: cls = "w-28 sm:w-36" } = Astro.props;
+const cover = article.data.cover;
+---
+{cover && (
+  <a href={`/articles/${article.id}/`} class={`shrink-0 ${cls}`} aria-hidden="true" tabindex="-1">
+    {typeof cover === "string" ? (
+      <img src={cover} alt="" loading="lazy" width="640" height="360" class="aspect-video w-full rounded-lg object-cover" />
+    ) : (
+      <Image src={cover} alt="" width={480} loading="lazy" class="aspect-video w-full rounded-lg object-cover" />
+    )}
+  </a>
+)}

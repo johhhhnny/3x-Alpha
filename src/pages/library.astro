@@ -1,0 +1,121 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/base.astro";
+
+const projects = (await getCollection("projects")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const docs = await getCollection("docs");
+const stats = new Map(
+  projects.map((p) => {
+    const own = docs.filter((d) => d.data.project === p.id);
+    return [
+      p.id,
+      { count: own.length, sections: new Set(own.map((d) => d.data.section)).size },
+    ];
+  }),
+);
+const totalDocs = docs.length;
+
+// 三只 3 倍杠杆 ETF 同口径实算（与 SOXL 知识库《与 TQQQ/UPRO 全面对比》一致）
+const comparison = [
+  { name: "UPRO", href: "/upro/", index: "标普 500", multiple: "50.60 倍", vol: "44.44%", drawdown: "-62.76%" },
+  { name: "TQQQ", href: "/tqqq/", index: "纳斯达克 100", multiple: "176.28 倍", vol: "55.18%", drawdown: "-79.20%" },
+  { name: "SOXL", href: "/soxl/", index: "NYSE 半导体", multiple: "53.88 倍", vol: "89.05%", drawdown: "-86.97%" },
+];
+---
+
+<BaseLayout
+  title="知识库"
+  description="3x-Alpha 四个知识库总览：TQQQ、UPRO、SOXL 与期权。原理、证据、风险与工具，附三只 3 倍杠杆 ETF 同口径对比与阅读顺序建议。"
+>
+  <div class="mx-auto max-w-[1152px] space-y-12 px-4 py-12">
+    <section class="max-w-3xl space-y-4">
+      <h1 class="text-[32px] font-bold tracking-tight">知识库</h1>
+      <p class="text-[16px] leading-[1.8] text-base-content/85">
+        本站共有四个知识库、{totalDocs} 篇文章。每个知识库都按同一标准组织：先讲原理，再讲证据，最后才谈策略；关键事实给出处，回测标注口径与局限，不做收益承诺。杠杆与期权产品本身都不适合所有投资者，各知识库概览顶部都有单独的风险提示。
+      </p>
+    </section>
+
+    <section aria-label="知识库列表">
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          projects.map((p) => {
+            return (
+              <a href={`/${p.id}/`} class="card-quiet p-5">
+                <div class="mb-2 flex flex-wrap items-center gap-2">
+                  <h2 class="text-[18px] font-bold">{p.data.name}</h2>
+                </div>
+                <p class="text-[15px] leading-[1.75] text-base-content/80">
+                  {p.data.description}
+                </p>
+                <p class="mt-3 text-sm text-base-content/70">
+                  {stats.get(p.id)?.count ?? 0} 篇文章 ·{" "}
+                  {stats.get(p.id)?.sections ?? 0} 个分类 ·{" "}
+                  {p.data.tickers.join(" / ")}
+                </p>
+              </a>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    <section class="max-w-3xl space-y-4">
+      <h2 class="text-[22px] font-bold">三只 3 倍杠杆 ETF 对比</h2>
+      <p class="text-[15.5px] leading-[1.8] text-base-content/85">
+        同为单日 3 倍，风险主要由底层指数的波动决定。下表为本站实算：2010 年 3 月至 2026 年 12 月（末点为 2026-12-22 未完月），Yahoo 月线、拆股调整、未含分红、不计税费；波动为月收益标准差年化，回撤为月线峰谷（日线回撤更深，SOXL 日线最大回撤约 -90.5%）。样本以科技与半导体长牛为主，倍数不预示未来表现——这张表说明的是机制，不是排名。详见
+        <a href="/soxl/soxl-vs-tqqq-upro/" class="text-primary hover:underline">SOXL 与 TQQQ/UPRO 全面对比</a>。
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[560px] text-left text-[14.5px]">
+          <thead>
+            <tr class="border-b border-base-300 text-base-content/70">
+              <th class="py-2 pr-4 font-semibold">产品</th>
+              <th class="py-2 pr-4 font-semibold">跟踪指数</th>
+              <th class="py-2 pr-4 font-semibold">累计倍数</th>
+              <th class="py-2 pr-4 font-semibold">年化波动</th>
+              <th class="py-2 font-semibold">月线最大回撤</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              comparison.map((row) => (
+                <tr class="border-b border-base-300/60">
+                  <td class="py-2.5 pr-4 font-semibold">
+                    <a href={row.href} class="text-primary hover:underline">{row.name}</a>
+                  </td>
+                  <td class="py-2.5 pr-4">{row.index}</td>
+                  <td class="py-2.5 pr-4 tabular-nums">{row.multiple}</td>
+                  <td class="py-2.5 pr-4 tabular-nums">{row.vol}</td>
+                  <td class="py-2.5 tabular-nums">{row.drawdown}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="text-[15.5px] leading-[1.8] text-base-content/85">
+        期权不在这张表里：它没有单一标的，风险取决于策略结构——买方最多亏光权利金，裸卖方的亏损可以远超收到的权利金。见<a href="/options/" class="text-primary hover:underline">期权知识库</a>。
+      </p>
+    </section>
+
+    <section class="max-w-3xl space-y-4">
+      <h2 class="text-[22px] font-bold">阅读顺序建议</h2>
+      <ol class="list-decimal space-y-2 pl-5 text-[15.5px] leading-[1.8] text-base-content/85">
+        <li>
+          先理解机制：从 <a href="/tqqq/" class="text-primary hover:underline">TQQQ 知识库</a> 的基础概念与核心数学读起（单日 3 倍、每日重置、波动损耗），这套机制对三只杠杆产品通用。
+        </li>
+        <li>
+          再看标的差异：<a href="/upro/" class="text-primary hover:underline">UPRO 知识库</a>讲标普 500 杠杆为什么损耗更慢、回撤更浅；<a href="/soxl/" class="text-primary hover:underline">SOXL 知识库</a>讲行业集中叠加三倍杠杆的代价，建议放在最后读。
+        </li>
+        <li>
+          期权单独成线：<a href="/options/" class="text-primary hover:underline">期权知识库</a>从合约与希腊字母讲到价差、铁鹰与到期管理，与杠杆 ETF 叠加使用前，先确认自己理解两边的风险。
+        </li>
+      </ol>
+      <p class="text-[15.5px] leading-[1.8] text-base-content/85">
+        读的过程中可以用<a href="/tools/" class="text-primary hover:underline">工具中心</a>的历史走势、回测、模拟器与压力测试验证自己的理解；工具用于理解原理与风险，不是收益预测。
+      </p>
+    </section>
+  </div>
+</BaseLayout>

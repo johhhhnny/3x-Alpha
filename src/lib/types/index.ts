@@ -20,6 +20,9 @@ export type Meta = {
   type?: "article" | "website";
   ogImage?: string;
   ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogImageType?: string;
   publishedTime?: string;
   lastModified?: string;
   noindex?: boolean;

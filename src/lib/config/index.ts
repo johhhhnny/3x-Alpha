@@ -1,7 +1,7 @@
 import type { Link } from "../types";
 
 export const SITE = {
-  title: "3x-alpha",
+  title: "3x-Alpha",
   description:
     "面向进阶投资者的中文财经内容空间：深度探讨杠杆 ETF、期权策略与市场洞察。先讲原理与风险，不做收益承诺。",
   author: "3x-Alpha",
@@ -15,13 +15,9 @@ export const SITE = {
 };
 
 export const NAVIGATION_LINKS: Link[] = [
-  { href: "/tqqq/", text: "TQQQ 知识库" },
-  { href: "/upro/", text: "UPRO 知识库" },
-  { href: "/soxl/", text: "SOXL 知识库" },
-  { href: "/options/", text: "期权知识库" },
-  { href: "/tqqq/tools/", text: "工具" },
   { href: "/articles/", text: "文章" },
-  { href: "/search/", text: "搜索" },
+  { href: "/library/", text: "知识库" },
+  { href: "/tools/", text: "工具" },
   { href: "/about/", text: "关于" },
 ];
 

@@ -1,7 +1,10 @@
 ---
 import { getCollection } from "astro:content";
+import { isPublished } from "@/lib/utils/published";
 import BaseLayout from "@/layouts/base.astro";
 import { SITE } from "@/lib/config";
+import CategoryBar from "@/components/shared/CategoryBar.astro";
+import CoverThumb from "@/components/shared/CoverThumb.astro";
 
 const projects = (await getCollection("projects")).sort(
   (a, b) => a.data.order - b.data.order,
@@ -10,7 +13,7 @@ const docs = (await getCollection("docs")).sort(
   (a, b) => a.data.order - b.data.order,
 );
 const articles = (await getCollection("articles"))
-  .filter((a) => !a.data.isDraft)
+  .filter(isPublished)
   .sort(
     (a, b) =>
       new Date(b.data.publishedTime).getTime() -
@@ -29,23 +32,39 @@ const projectStats = new Map(
 ---
 
 <BaseLayout title="美股投资 · 定投大盘 · 杠杆 ETF 与交易策略">
-  <div class="mx-auto max-w-6xl space-y-12 px-4 py-12">
+  <CategoryBar />
+  <div class="mx-auto max-w-[1152px] space-y-12 px-4 py-12">
     <section class="max-w-3xl space-y-4">
       <h1 class="text-[34px] font-bold tracking-tight">{SITE.title}</h1>
       <p class="text-[17px] leading-[1.8] text-base-content/85">
         面向进阶投资者的中文财经内容空间，深度探讨杠杆 ETF、期权策略与市场洞察。我们相信：风险并非源于工具本身，而是源于使用者的无知——所以先讲原理，再讲证据，最后才谈策略；不做收益承诺。
       </p>
       <div class="flex flex-wrap gap-3">
-        <a href="/tqqq/" class="btn btn-primary">进入 TQQQ 知识库</a>
-        <a href="/upro/" class="btn btn-outline">进入 UPRO 知识库</a>
-        <a href="/soxl/" class="btn btn-outline">进入 SOXL 知识库</a>
-        <a href="/options/" class="btn btn-outline">进入期权知识库</a>
-        <a href="/tqqq/tools/" class="btn btn-outline">历史走势与回测工具</a>
+        <a href="/library/" class="btn btn-primary">进入知识库</a>
+        <a href="/tools/" class="btn btn-outline">看工具</a>
       </div>
     </section>
 
     <section>
-      <h2 class="mb-4 text-[22px] font-bold">专题</h2>
+      <div class="mb-4 flex items-baseline justify-between">
+        <h2 class="text-[22px] font-bold">最新文章</h2>
+        <a href="/articles/" class="text-[14.5px] text-primary hover:underline">全部文章 →</a>
+      </div>
+      <ul class="divide-y divide-base-300">
+        {
+          articles.map((a) => (
+            <li class="flex gap-4 py-3"><div class="min-w-0 flex-1">
+              <a href={`/articles/${a.id}/`} class="text-[16px] font-semibold transition-colors hover:text-primary">
+                {a.data.title}
+              </a>
+              <p class="mt-0.5 text-sm leading-relaxed text-base-content/65">{a.data.description}</p></div><CoverThumb article={a} class="w-24 sm:w-32" /></li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="mb-4 text-[22px] font-bold">知识库</h2>
       <div class="grid gap-4 md:grid-cols-2">
         {
           projects.map((p) => (
@@ -55,9 +74,6 @@ const projectStats = new Map(
             >
               <div class="mb-2 flex items-center gap-2">
                 <h3 class="text-[18px] font-bold">{p.data.name}</h3>
-                <span class="badge badge-primary badge-sm">
-                  {p.data.status === "active" ? "进行中" : p.data.status}
-                </span>
               </div>
               <p class="text-[15px] leading-[1.75] text-base-content/80">
                 {p.data.description}
@@ -70,33 +86,9 @@ const projectStats = new Map(
             </a>
           ))
         }
-        <div class="rounded-xl border border-dashed border-base-300 p-5 text-base-content/70">
-          <h3 class="mb-2 text-[18px] font-bold">后续专题（筹备中）</h3>
-          <p class="text-[15px] leading-[1.75]">
-            定投大盘（QQQ / SPY）等专题，将按同样的标准逐个上线：原理、证据、风险、工具。
-          </p>
-        </div>
       </div>
     </section>
 
-    <section>
-      <h2 class="mb-4 text-[22px] font-bold">栏目</h2>
-      <div class="flex flex-wrap gap-2.5">
-        {
-          [
-            ["定投大盘", "/categories/dca/"],
-            ["杠杆 ETF", "/categories/leveraged-etf/"],
-            ["交易策略", "/categories/strategies/"],
-            ["期权策略", "/categories/options/"],
-            ["风险管理", "/categories/risk/"],
-            ["价值投资", "/categories/value/"],
-            ["财富智慧", "/categories/wisdom/"],
-          ].map(([name, href]) => (
-            <a href={href} class="rounded-full border border-base-300 px-4 py-1.5 text-[14.5px] transition-colors hover:border-primary hover:text-primary">{name}</a>
-          ))
-        }
-      </div>
-    </section>
 
     <section>
       <h2 class="mb-4 text-[22px] font-bold">工具</h2>
@@ -111,32 +103,14 @@ const projectStats = new Map(
             <div class="card-quiet p-4">
               <h3 class="text-[15px] font-semibold">{name}</h3>
               <p class="mt-1 text-[13.5px] leading-relaxed text-base-content/65">{desc}</p>
-              <p class="mt-2.5 flex gap-3 text-[13.5px] font-medium">
-                <a href="/tqqq/tools/" class="text-primary hover:underline">TQQQ 版</a>
-                <a href="/upro/tools/" class="text-primary hover:underline">UPRO 版</a>
-                <a href="/soxl/tools/" class="text-primary hover:underline">SOXL 版</a>
-                <a href="/options/tools/" class="text-primary hover:underline">期权损益图</a>
-              </p>
             </div>
           ))
         }
       </div>
+      <p class="mt-4 text-[15px] leading-[1.8] text-base-content/85">
+        TQQQ / UPRO / SOXL 各有一套，期权另有到期损益图，汇总在<a href="/tools/" class="text-primary hover:underline">工具中心</a>。
+      </p>
     </section>
 
-    <section>
-      <h2 class="mb-4 text-[22px] font-bold">最新文章</h2>
-      <ul class="divide-y divide-base-300">
-        {
-          articles.map((a) => (
-            <li class="py-3">
-              <a href={`/articles/${a.id}/`} class="text-[16px] font-semibold transition-colors hover:text-primary">
-                {a.data.title}
-              </a>
-              <p class="mt-0.5 text-sm leading-relaxed text-base-content/65">{a.data.description}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
   </div>
 </BaseLayout>

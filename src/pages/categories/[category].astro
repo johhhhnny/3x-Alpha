@@ -1,6 +1,9 @@
 ---
 import { getCollection } from "astro:content";
+import { isPublished } from "@/lib/utils/published";
 import BaseLayout from "@/layouts/base.astro";
+import CategoryBar from "@/components/shared/CategoryBar.astro";
+import CoverThumb from "@/components/shared/CoverThumb.astro";
 
 export async function getStaticPaths() {
   const categories = await getCollection("categories");
@@ -8,7 +11,7 @@ export async function getStaticPaths() {
 }
 const { category } = Astro.props;
 const articles = (await getCollection("articles"))
-  .filter((a) => !a.data.isDraft && a.data.category.some((c) => c.id === category.id))
+  .filter((a) => isPublished(a) && a.data.category.some((c) => c.id === category.id))
   .sort((a, b) => new Date(b.data.publishedTime).getTime() - new Date(a.data.publishedTime).getTime());
 const intros: Record<string, string> = {
   dca: "定投大盘：为什么定投、标的怎么选（SPY/VOO、QQQ、VTI）、节奏与金额，以及给大盘加一点杠杆的回测与代价。定投解决的是行为问题，不是收益最大化；本栏目为教育用途，不构成投资建议。",
@@ -21,21 +24,28 @@ const intros: Record<string, string> = {
 };
 ---
 <BaseLayout title={category.data.title} description={intros[category.id] ?? `${category.data.title}栏目文章。`}>
-  <div class="mx-auto max-w-[860px] px-4 py-10">
+  <CategoryBar current={category.id} />
+  <div class="mx-auto max-w-[1152px] px-4 py-10">
+    <div class="max-w-[800px]">
     <h1 class="text-[32px] font-bold tracking-tight">{category.data.title}</h1>
     {intros[category.id] && <p class="mt-3 text-[15.5px] leading-[1.8] text-base-content/75">{intros[category.id]}</p>}
+    {category.id === "options" && (
+      <p class="mt-3 rounded-xl border border-base-300 p-4 text-[15px] leading-[1.75] text-base-content/80">
+        本栏目是期权策略文章；系统性的合约、希腊字母、波动率与策略拆解在<a class="text-primary hover:underline" href="/options/">期权知识库</a>，交互式到期损益图在<a class="text-primary hover:underline" href="/options/tools/">期权工具页</a>。
+      </p>
+    )}
     {articles.length === 0 ? (
       <p class="mt-8 rounded-xl border border-dashed border-base-300 p-5 text-[15px] leading-[1.75] text-base-content/70">本栏目暂无文章，正在筹备中。可以先看 <a class="text-primary hover:underline" href="/tqqq/">TQQQ 知识库</a> 或 <a class="text-primary hover:underline" href="/articles/">全部文章</a>。</p>
     ) : (
       <ul class="mt-6 divide-y divide-base-300">
         {articles.map((a) => (
-          <li class="py-4">
+          <li class="flex gap-4 py-4"><div class="min-w-0 flex-1">
             <p class="text-[13px] text-base-content/70">{new Date(a.data.publishedTime).toISOString().slice(0, 10)}</p>
             <a href={`/articles/${a.id}/`} class="mt-1 block text-[18px] font-semibold transition-colors hover:text-primary">{a.data.title}</a>
-            <p class="mt-1 text-[15px] leading-relaxed text-base-content/70">{a.data.description}</p>
-          </li>
+            <p class="mt-1 text-[15px] leading-relaxed text-base-content/70">{a.data.description}</p></div><CoverThumb article={a} /></li>
         ))}
       </ul>
     )}
+    </div>
   </div>
 </BaseLayout>

@@ -25,14 +25,14 @@ const sections = groupDocsBySection(docs);
 ---
 
 <BaseLayout title={kb.name} description={entry?.data.description}>
-  <div class="mx-auto max-w-6xl space-y-10 px-4 py-10">
+  <div class="mx-auto max-w-[1152px] space-y-10 px-4 py-10">
     <section class="space-y-3">
       <h1 class="text-[32px] font-bold tracking-tight">{kb.name}</h1>
       <p class="max-w-3xl text-[16px] leading-[1.8] text-base-content/85">
         {entry?.data.description}共 {docs.length} 篇，由浅入深排列，可按目录顺序读，也可从<a
           href="/search/"
           class="text-primary decoration-primary/40 underline-offset-3 hover:underline">搜索</a
-        >直接查。其他专题：{
+        >直接查。其他知识库：{
           siblings.map((s, i) => (
             <>
               {i > 0 && "、"}

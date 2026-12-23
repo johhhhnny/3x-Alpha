@@ -1,82 +1,100 @@
 ---
 import BaseLayout from "@/layouts/base.astro";
-import "@pagefind/default-ui/css/ui.css";
 ---
 
-<BaseLayout noindex title="搜索" description="搜索 3x-alpha 的文章与知识库。">
-  <div class="mx-auto max-w-[820px] px-4 py-10">
+<BaseLayout noindex title="搜索" description="搜索 3x-Alpha 的文章与知识库。">
+  <div class="mx-auto max-w-[1152px] px-4 py-10">
+    <div class="max-w-[800px]">
     <h1 class="mb-5 text-[32px] font-bold tracking-tight">搜索</h1>
-    <div id="search"></div>
-    <script>
-      import "@/scripts/pagefind-client.ts";
-    </script>
+    <input
+      id="search-input"
+      type="search"
+      placeholder="搜索文章与知识库，如：波动损耗"
+      aria-label="搜索此站点"
+      autocomplete="off"
+      class="w-full rounded-[10px] border border-base-300 bg-base-100 px-4 py-[0.7rem] text-[16px] outline-none focus:border-primary focus:outline-2 focus:outline-primary/30"
+    />
+    <p id="search-status" class="mt-3 text-sm text-base-content/60"></p>
+    <div id="search-results" class="mt-4 space-y-3"></div>
+    </div>
   </div>
 </BaseLayout>
 
-<style is:inline>
-  :root {
-    --pagefind-ui-scale: 0.95;
-    --pagefind-ui-primary: var(--color-primary);
-    --pagefind-ui-text: var(--color-base-content);
-    --pagefind-ui-background: var(--color-base-100);
-    --pagefind-ui-border: var(--color-base-300);
-    --pagefind-ui-tag: var(--color-base-200);
-    --pagefind-ui-border-width: 1px;
-    --pagefind-ui-border-radius: 10px;
-    --pagefind-ui-image-border-radius: 8px;
-    --pagefind-ui-image-box-ratio: 3 / 2;
-    --pagefind-ui-font: var(--font-sans);
+<script>
+  interface Entry { title: string; description: string; url: string; kind: string; text: string; }
+  const input = document.querySelector<HTMLInputElement>("#search-input")!;
+  const status = document.querySelector<HTMLElement>("#search-status")!;
+  const results = document.querySelector<HTMLElement>("#search-results")!;
+  let index: Entry[] | null = null;
+  let loadFailed = false;
+  async function loadIndex() {
+    if (index || loadFailed) return;
+    try {
+      const res = await fetch("/search-index.json");
+      if (!res.ok) throw new Error(String(res.status));
+      index = (await res.json()) as Entry[];
+    } catch {
+      loadFailed = true;
+      status.textContent = "搜索索引加载失败，请刷新页面重试。";
+    }
   }
-</style>
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  function excerpt(text: string, term: string): string {
+    const i = text.toLowerCase().indexOf(term.toLowerCase());
+    if (i < 0) return "";
+    const start = Math.max(0, i - 60);
+    const slice = text.slice(start, i + term.length + 90);
+    const marked = esc(slice).replace(
+      new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"),
+      (m) => `<mark>${m}</mark>`,
+    );
+    return `${start > 0 ? "…" : ""}${marked}…`;
+  }
+  function search(query: string) {
+    const terms = query.trim().split(/\s+/).filter(Boolean);
+    results.innerHTML = "";
+    if (!terms.length) { status.textContent = ""; return; }
+    if (!index) { if (!loadFailed) status.textContent = "正在加载索引…"; return; }
+    const scored = index
+      .map((e) => {
+        let score = 0;
+        for (const t of terms) {
+          const lt = t.toLowerCase();
+          const inTitle = e.title.toLowerCase().includes(lt);
+          const inDesc = e.description.toLowerCase().includes(lt);
+          const hits = e.text.toLowerCase().split(lt).length - 1;
+          if (!inTitle && !inDesc && hits === 0) return { e, score: -Infinity };
+          score += (inTitle ? 10 : 0) + (inDesc ? 5 : 0) + Math.min(hits, 8);
+        }
+        return { e, score };
+      })
+      .filter((r) => r.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 30);
+    status.textContent = scored.length
+      ? `找到 ${scored.length} 条「${query.trim()}」的相关结果`
+      : `未找到「${query.trim()}」的相关结果`;
+    results.innerHTML = scored.map(({ e }) => `
+        <a href="${e.url}" class="block rounded-xl border border-base-300 bg-base-100 p-4 transition-colors hover:border-primary/45">
+          <div class="text-[12.5px] text-base-content/55">${esc(e.kind)}</div>
+          <div class="mt-0.5 text-[16px] font-semibold leading-[1.45]">${esc(e.title)}</div>
+          <p class="mt-1 text-[14.5px] leading-[1.7] text-base-content/75">${excerpt(e.text, terms[0]) || esc(e.description)}</p>
+        </a>`).join("");
+  }
+  let timer: ReturnType<typeof setTimeout>;
+  input.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => search(input.value), 150);
+  });
+  input.focus();
+  loadIndex().then(() => { if (input.value) search(input.value); });
+</script>
 
 <style is:global>
-  .pagefind-ui__result {
-    padding: 1rem 1.1rem;
-    margin-bottom: 0.75rem;
-    border-bottom: none;
-    border-radius: 12px;
-    border: 1px solid var(--color-base-300);
-    background-color: var(--color-base-100);
-    transition: border-color 0.15s ease;
-  }
-  .pagefind-ui__result:hover {
-    border-color: color-mix(
-      in oklab,
-      var(--color-primary) 45%,
-      var(--color-base-300)
-    );
-  }
-  .pagefind-ui__search-input {
-    border: 1px solid var(--color-base-300);
-    border-radius: 10px;
-    background: var(--color-base-100);
-    color: var(--color-base-content);
-    padding: 0.7rem 1rem;
-    font-size: 16px;
-    font-weight: 400;
-  }
-  .pagefind-ui__search-input:focus {
-    border-color: var(--color-primary);
-    outline: 2px solid
-      color-mix(in oklab, var(--color-primary) 30%, transparent);
-    outline-offset: 1px;
-  }
-  .pagefind-ui__result-title {
-    font-weight: 600;
-    font-size: 16px;
-    line-height: 1.45;
-  }
-  .pagefind-ui__result-excerpt {
-    margin-top: 0.35rem;
-    font-size: 14.5px;
-    line-height: 1.7;
-    color: color-mix(in oklab, var(--color-base-content) 75%, transparent);
-  }
-  .pagefind-ui__message {
-    font-size: 14px;
-    color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
-  }
-  .pagefind-ui__results {
-    margin-top: 1.25rem;
+  #search-results mark {
+    background: color-mix(in oklab, var(--color-primary) 25%, transparent);
+    color: inherit;
+    border-radius: 2px;
+    padding: 0 1px;
   }
 </style>

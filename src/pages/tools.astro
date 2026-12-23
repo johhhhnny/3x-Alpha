@@ -1,0 +1,90 @@
+---
+import BaseLayout from "@/layouts/base.astro";
+
+const leveraged = [
+  {
+    name: "TQQQ 工具",
+    href: "/tqqq/tools/",
+    tickers: "QQQ / QLD / TQQQ",
+    desc: "纳斯达克 100 的 1 倍 / 2 倍 / 3 倍对照。历史样本自 2010 年起、以牛市为主，不含 2000/2008 熊市。",
+  },
+  {
+    name: "UPRO 工具",
+    href: "/upro/tools/",
+    tickers: "SPY / SSO / UPRO",
+    desc: "标普 500 的 1 倍 / 2 倍 / 3 倍对照。样本自 UPRO 成立（2009 年 6 月）起，包含 2020 年暴跌与 2022 年熊市，不含 2000/2008 的完整过程。",
+  },
+  {
+    name: "SOXL 工具",
+    href: "/soxl/tools/",
+    tickers: "SOXX / USD / SOXL",
+    desc: "半导体的 1 倍 / 2 倍 / 3 倍对照。样本自 SOXL 成立（2010 年 3 月）起，以半导体长牛为主；这是三个工具中回撤最深的一组。",
+  },
+];
+
+const toolTypes = [
+  ["历史走势", "1x / 2x / 3x 自共同起点同基期归一化对比，对数 / 线性坐标可切换。看的是同一段历史里杠杆如何放大涨跌与回撤。"],
+  ["策略回测", "买入持有、再平衡、趋势过滤、定投等规则在历史样本中的表现。滚动窗口高度重叠，任何「胜率」都不是独立样本概率。"],
+  ["模拟器", "多路径随机模拟，看结果分布而非单条曲线。参数是假设，不是预测。"],
+  ["压力测试", "先算能承受的回撤，再定仓位。把极端跌幅换算成账户金额，确认自己不会被迫卖出。"],
+];
+---
+
+<BaseLayout
+  title="工具中心"
+  description="3x-Alpha 工具中心：TQQQ / UPRO / SOXL 历史走势、策略回测、模拟器与压力测试，以及期权到期损益图。附完整口径披露，工具用于理解原理与风险，不是收益预测。"
+>
+  <div class="mx-auto max-w-[1152px] space-y-12 px-4 py-12">
+    <section class="max-w-3xl space-y-4">
+      <h1 class="text-[32px] font-bold tracking-tight">工具中心</h1>
+      <p class="text-[16px] leading-[1.8] text-base-content/85">
+        本站工具分两类：三只 3 倍杠杆 ETF 各有一套历史走势、策略回测、模拟器与压力测试；期权有一张交互式到期损益图。所有工具都标注口径与局限，用于理解原理与风险，不是收益预测，也不构成投资建议。
+      </p>
+      <div role="alert" class="risk-note">
+        历史与回测数据为月线、拆股调整、未含股息与税费滑点，月线回撤低于日线真实回撤；样本以 2010 年后的长牛为主。历史倍数与回测结果不预示未来表现。
+      </div>
+    </section>
+
+    <section class="space-y-4" aria-label="杠杆 ETF 工具">
+      <h2 class="text-[22px] font-bold">杠杆 ETF 工具</h2>
+      <div class="grid gap-4 md:grid-cols-3">
+        {
+          leveraged.map((t) => (
+            <a href={t.href} class="card-quiet p-5">
+              <h3 class="text-[17px] font-bold">{t.name}</h3>
+              <p class="mt-1 text-sm text-base-content/70">{t.tickers}</p>
+              <p class="mt-2 text-[14.5px] leading-[1.75] text-base-content/80">{t.desc}</p>
+              <p class="mt-3 text-[14.5px] font-medium text-primary">
+                历史走势 · 策略回测 · 模拟器 · 压力测试 →
+              </p>
+            </a>
+          ))
+        }
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          toolTypes.map(([name, desc]) => (
+            <div class="card-quiet p-4">
+              <h3 class="text-[15px] font-semibold">{name}</h3>
+              <p class="mt-1 text-[13.5px] leading-relaxed text-base-content/65">{desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="space-y-4" aria-label="期权工具">
+      <h2 class="text-[22px] font-bold">期权工具</h2>
+      <a href="/options/tools/" class="card-quiet block max-w-3xl p-5">
+        <h3 class="text-[17px] font-bold">期权到期损益图</h3>
+        <p class="mt-2 text-[14.5px] leading-[1.75] text-base-content/80">
+          六个策略模板——备兑开仓、现金担保卖沽、垂直价差、铁鹰、跨式、保护性看跌——调整行权价与权利金，即时计算最大收益、最大亏损与盈亏平衡。损益图画的是持有到到期的损益，不含到期前的时间价值、隐含波动率变化、交易成本与税费。
+        </p>
+        <p class="mt-3 text-[14.5px] font-medium text-primary">打开损益图 →</p>
+      </a>
+      <p class="max-w-3xl text-[15.5px] leading-[1.8] text-base-content/85">
+        工具背后的原理见<a href="/library/" class="text-primary hover:underline">四个知识库</a>；先理解机制，再用工具验证。
+      </p>
+    </section>
+  </div>
+</BaseLayout>
