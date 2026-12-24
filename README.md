@@ -32,7 +32,7 @@ npx wrangler dev   # 以 Workers 形态本地运行（含 /api/quote）
 
 栏目文章按 `publishedTime`（带时区 ISO，如 `2026-12-24T08:00:00+08:00`）定时发布：
 
-- 首发（2026-12-23）：全部知识库 + 8 篇栏目入门文；其余 18 篇每天 2 篇（北京时间 08:00 / 20:00），2026-12-24 至 2027-01-01 排完。
+- 首发（2026-12-24）：全部知识库 + 8 篇栏目入门文；其余 18 篇每天 2 篇（北京时间 08:00 / 20:00），2026-12-25 至 2027-01-02 排完。
 - 发布时间未到的文章，生产构建时不出现在首页最新、文章列表、栏目页、RSS、搜索索引与 sitemap；文章页本身仍生成但带 `noindex`（软隐藏，保证系列内链不断，直接访问 URL 可见）。
 - 本地 `npm run dev` 全部可见，方便预览排期中的文章；Keystatic 后台可编辑全部文章，改 `publishedTime` 即可调整排期。
 - **静态站需在发布时间后重新构建才会上线**：部署后请配置每日定时重建（二选一）：① Cloudflare Workers Builds 的 Cron 触发器 / Deploy Hook + 外部定时调用；② GitHub Actions `schedule` cron 每日构建部署。建议北京时间每天 08:05 与 20:05 各一次，覆盖两个发布时间点。
@@ -85,7 +85,7 @@ npx wrangler deploy
 4. 可选：开启 Cloudflare Web Analytics（无 cookie）。
 5. 评论第一版未启用；如需 Giscus，另行配置 GitHub Discussions 并注意审核精力。
 
-也可以把仓库接到 Cloudflare Workers Builds / GitHub Actions 实现推送自动部署（构建命令 `npm run build`，部署命令 `npx wrangler deploy`）。
+也可以把仓库接到 Cloudflare Workers Builds / GitHub Actions 实现推送自动部署：构建命令 `npm run build`，部署命令 `npx wrangler deploy`，根目录为仓库根。`wrangler.jsonc` 已配置 Workers + Static Assets（`main: dist/_worker.js/index.js`、`assets.directory: dist`、`assets.binding: ASSETS`、`compatibility_date: 2026-10-06`、`compatibility_flags: ["global_fetch_strictly_public"]`），控制台无需另填输出目录。
 
 ## 内容维护与季度复核清单
 
