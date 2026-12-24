@@ -1,0 +1,17 @@
+name: Scheduled rebuild
+
+# 文章定时发布：北京时间每天 08:05 / 20:05 触发 Cloudflare 重建，
+# 让到点的排期文章进入列表/RSS/搜索/sitemap（UTC 00:05 / 12:05）。
+on:
+  schedule:
+    - cron: "5 0,12 * * *"
+  workflow_dispatch:
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare deploy hook
+        run: curl -fsS -X POST "$CLOUDFLARE_DEPLOY_HOOK" > /dev/null
+        env:
+          CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
